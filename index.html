@@ -584,20 +584,20 @@ const markOf=notes=>Object.fromEntries(notes.map(n=>[n.m,{r:n.t.d==1,n:n.t.name}
 /* audio */
 let ac;
 let MASTER=null,REVB=null;
-function outNode(){if(MASTER)return MASTER;const comp=ac.createDynamicsCompressor();comp.threshold.value=-16;comp.knee.value=10;comp.ratio.value=4;comp.attack.value=.003;comp.release.value=.25;
+function outNode(){if(MASTER)return MASTER;const comp=ac.createDynamicsCompressor();comp.threshold.value=-20;comp.knee.value=12;comp.ratio.value=3;comp.attack.value=.012;comp.release.value=.3;
   const mg=ac.createGain();mg.gain.value=st.vol??1;const len=Math.floor(ac.sampleRate*1.8),ir=ac.createBuffer(2,len,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2)}
-  const rv=ac.createConvolver();rv.buffer=ir;const rg=ac.createGain();rg.gain.value=.16;REVB=rg;mg.connect(comp);mg.connect(rv);rv.connect(rg).connect(comp);const lim=ac.createDynamicsCompressor();lim.threshold.value=-3;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.001;lim.release.value=.1;comp.connect(lim).connect(ac.destination);MASTER=mg;return mg}
+  const rv=ac.createConvolver();rv.buffer=ir;const rg=ac.createGain();rg.gain.value=.14;REVB=rg;const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=38;hp.Q.value=.7;const ls=ac.createBiquadFilter();ls.type='lowshelf';ls.frequency.value=140;ls.gain.value=-4;const rhp=ac.createBiquadFilter();rhp.type='highpass';rhp.frequency.value=250;mg.connect(hp).connect(ls).connect(comp);mg.connect(rhp).connect(rv);rv.connect(rg).connect(comp);const lim=ac.createDynamicsCompressor();lim.threshold.value=-4;lim.knee.value=4;lim.ratio.value=12;lim.attack.value=.002;lim.release.value=.3;const sh=ac.createWaveShaper(),cv=new Float32Array(2048);for(let i=0;i<2048;i++){const x=i/1023.5-1;const ax=Math.abs(x);cv[i]=ax<.8?x:Math.sign(x)*(.8+.18*Math.tanh((ax-.8)/.18))}sh.curve=cv;const og=ac.createGain();og.gain.value=.85;comp.connect(lim).connect(og).connect(sh).connect(ac.destination);MASTER=mg;return mg}
 const SND={grand:'Grand piano (jelas)',bright:'Piano cerah',epiano:'Electric piano',soft:'Piano lembut',organ:'Organ'};
 function tone(m,t,d=1.8,v=.16,dest,nosus){if(!nosus&&st.sus!==false&&st.inst!='g')d=Math.max(d*1.8,2.8);
   const f=440*2**((m-69)/12),pre=st.snd||'grand',out=ac.createGain(),rel=ac.createGain(),lp=ac.createBiquadFilter();t=Math.max(t,ac.currentTime);
   lp.type='lowpass';lp.Q.value=.7;out.connect(lp).connect(rel).connect(dest||outNode());rel.gain.setValueAtTime(1,t+d);rel.gain.linearRampToValueAtTime(0,t+d+.18);const end=t+d+.25,osc=[];
   const lowF=Math.max(0,Math.min(1,(m-36)/60)),body=4.2-3*lowF;
   const part=(ratio,amp,tau,type='sine',det=0)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f*ratio;o.detune.value=det;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(amp,t+.004);g.gain.setTargetAtTime(0,t+.004,tau);o.connect(g).connect(out);o.start(t);o.stop(end);osc.push(o)};
-  const peak=v*2.1;
+  const peak=v*2.1*(m<52?.5+.5*Math.max(0,(m-28)/24):1);
   if(pre=='organ'){[[.5,.35],[1,1],[2,.6],[3,.35],[4,.3],[6,.12]].forEach(([r,a])=>part(r,a*peak*.45,99));lp.frequency.value=Math.min(9000,f*10);part(3,peak*.25,.12)}
   else if(pre=='epiano'){const mo=ac.createOscillator(),mg=ac.createGain();mo.frequency.value=f;mg.gain.setValueAtTime(f*1.6,t);mg.gain.setTargetAtTime(f*.15,t,.35);mo.connect(mg);const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;mg.connect(o.frequency);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+.003);g.gain.setTargetAtTime(0,t+.003,body*.9);o.connect(g).connect(out);o.start(t);mo.start(t);o.stop(end);mo.stop(end);part(14.2,peak*.08,.05);lp.frequency.value=Math.min(8000,f*8)}
   else{const B=.00025,np=pre=='soft'?4:8,br=pre=='bright'?1.35:pre=='soft'?.6:1;
-    for(let k=1;k<=np;k++){const fk=k*Math.sqrt(1+B*k*k);if(f*fk>9000)break;const a=peak*Math.pow(k,-(pre=='soft'?1.6:1.05))*(k==1?1:br)*(1-.35*lowF*(k>3));part(fk,a,body/(1+.45*(k-1)));if(k<=2)part(fk,a*.35,body/(1+.45*(k-1)),'sine',k==1?7:-6)}
+    for(let k=1;k<=np;k++){const fk=k*Math.sqrt(1+B*k*k);if(f*fk>9000)break;const a=peak*Math.pow(k,-(pre=='soft'?1.6:1.05))*(k==1?1:br)*(1-.35*lowF*(k>3));part(fk,a,body/(1+.45*(k-1)));if(k<=2&&m>=50)part(fk,a*.35,body/(1+.45*(k-1)),'sine',k==1?7:-6)}
     lp.frequency.setValueAtTime(Math.min(16000,f*(pre=='soft'?5:pre=='bright'?16:12)),t);lp.frequency.setTargetAtTime(Math.min(12000,f*(pre=='soft'?2.5:5)),t+.01,.4);
     if(pre!='soft'){const n=Math.floor(ac.sampleRate*.03),nb=ac.createBuffer(1,n,ac.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<n;i++)nd[i]=(Math.random()*2-1)*(1-i/n);const ns=ac.createBufferSource(),bp=ac.createBiquadFilter(),ng=ac.createGain();ns.buffer=nb;bp.type='bandpass';bp.frequency.value=Math.min(6000,f*4);bp.Q.value=1.2;ng.gain.value=peak*.35;ns.connect(bp).connect(ng).connect(out);ns.start(t)}}
 }
