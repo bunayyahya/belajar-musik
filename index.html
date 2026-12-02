@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Belajar Chord Piano, Gitar & Bass</title>
+<title>Belajar Chord Piano, Gitar, Ukulele &amp; Bass</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&family=Noto+Music&display=swap" rel="stylesheet">
 <style>
@@ -27,6 +27,13 @@ h2{font-size:24px;margin-bottom:6px}
 .sub{color:var(--mute);margin:6px 0 0}
 .search{display:flex;gap:8px;flex-wrap:wrap}
 input{font:16px Inter,sans-serif;height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:13em}
+textarea.ta{display:block;width:100%;font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical;min-height:52px;white-space:pre;overflow:auto}
+textarea.ta:focus{outline:3px solid var(--blue);outline-offset:2px}
+.sheet{font:15px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;overflow-x:auto;background:var(--chip);color:var(--ink);padding:16px 18px;border-radius:12px;margin:14px 0 0;max-height:70vh;overflow-y:auto}
+.sheet .sc{color:var(--red);font-weight:700;cursor:pointer;border-radius:4px}
+.sheet .sc:hover{background:var(--line)}
+.sheet .sc.on{background:#ffb000;color:#111}
+.sheet .ss{color:var(--mute);font-weight:600}
 input:focus,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
 button:hover{border-color:var(--mute)}
@@ -36,7 +43,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 .fzones{display:grid;gap:3px;margin-bottom:4px}
 .fz{padding:6px 10px;border-radius:8px 8px 0 0;font:500 14px Inter,sans-serif;color:#121214}
 .fz span{opacity:.75}
-.inst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 10px}
+.inst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:4px 0 10px}
 .inst button{min-height:56px;font:700 20px Sora,sans-serif;border-radius:14px}
 .inst button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .gd{width:100%;max-width:240px;height:auto;display:block;margin:6px auto 0;color:var(--ink)}
@@ -184,10 +191,10 @@ th{font-weight:600;color:var(--mute)}
 <header class="band" style="padding-bottom:0">
 <div class="wrap">
 <div class="top">
-<div><h1>Belajar chord piano, gitar &amp; bass</h1><p class="sub"><span id="cnt">43</span> jenis chord dan <span id="scnt">31</span> scale di 12 nada dasar. Bagian Piano berisi inversi, voicing, scale, interval, progresi dan latihan. Bagian Gitar berisi diagram chord, scale di fretboard, capo dan pola genjrengan. Bagian Bass berisi fretboard, scale &amp; arpeggio, pola groove, progresi dan latihan.</p></div>
+<div><h1>Belajar chord piano, gitar, ukulele &amp; bass</h1><p class="sub"><span id="cnt">43</span> jenis chord dan <span id="scnt">31</span> scale di 12 nada dasar. Bagian Piano berisi inversi, voicing, scale, interval, progresi dan latihan. Bagian Gitar berisi diagram chord, scale di fretboard, capo dan pola genjrengan. Bagian Ukulele berisi hal yang sama untuk ukulele 4 senar. Bagian Bass berisi fretboard, scale &amp; arpeggio, pola groove, progresi dan latihan.</p></div>
 <form class="search" id="sf"><input id="q" placeholder="Cari: F#m7, Bbadd9" aria-label="Cari chord" autocomplete="off"><button type="submit">Cari</button><p class="err" id="qe" hidden></p></form>
 </div>
-<div class="inst" role="tablist"><button id="ip" aria-pressed="true">Piano</button><button id="ig" aria-pressed="false">Gitar</button><button id="ib" aria-pressed="false">Bass</button></div>
+<div class="inst" role="tablist"><button id="ip" aria-pressed="true">Piano</button><button id="ig" aria-pressed="false">Gitar</button><button id="iu" aria-pressed="false">Ukulele</button><button id="ib" aria-pressed="false">Bass</button></div>
 <div class="tabs" id="gtabs" role="tablist" hidden><button id="g1">Chord gitar</button><button id="g6">Gitar interaktif</button><button id="g2">Scale di fretboard</button><button id="g3">Family chord</button><button id="g4">Capo &amp; transpose</button><button id="g5">Pola genjrengan</button><button id="g7">Progresi gitar</button><button id="g8">Latihan gitar</button></div>
 <div class="tabs" id="btabs" role="tablist" hidden><button id="b1">Fretboard &amp; nada</button><button id="b2">Scale &amp; arpeggio</button><button id="b3">Pola groove</button><button id="b4">Progresi bass</button><button id="b5">Latihan bass</button></div>
 <div class="row" id="bbar" hidden style="margin:0 0 12px"><span class="note">Tuning</span><select id="btun" class="sel" aria-label="Tuning bass"></select><button id="blh" aria-pressed="false">Mode kidal</button></div>
@@ -347,12 +354,12 @@ th{font-weight:600;color:var(--mute)}
 <main id="vProg" hidden>
 <section class="band" style="padding-top:0"><div class="wrap">
 <h2>Pembuat progresi</h2>
-<p class="note">Ketik chord dipisah spasi, misalnya <b>C G/B Am F</b>. Satu chord = satu birama. Inversi dipilih otomatis yang paling dekat.</p>
-<input id="pin" class="inp" aria-label="Progresi chord" autocomplete="off" spellcheck="false" style="margin-top:8px">
+<p class="note">Ketik chord dipisah spasi, misalnya <b>C G/B Am F</b>, atau paste chord lagu beserta liriknya. Baris lirik tetap ditampilkan di bawah chordnya seperti di situs chord, dan ikut tersusun saat ditranspose. Satu chord = satu birama. Inversi dipilih otomatis yang paling dekat. Klik chord di lembar lagu untuk melihat bentuknya.</p>
+<textarea id="pin" class="ta" rows="2" aria-label="Progresi chord atau chord dan lirik" autocomplete="off" spellcheck="false" style="margin-top:8px" placeholder="Ketik chord: C G/B Am F&#10;atau paste chord beserta liriknya (seperti di situs chord), tiap baris chord di atas baris liriknya."></textarea>
 <p class="err" id="pe" hidden></p>
-<div class="row"><button id="pplay">▶ Putar</button><button id="pstop">■ Stop</button><button id="ploop" aria-pressed="false">Ulang terus</button><span class="note">Transpose</span><button id="pdn">−½</button><button id="pup">+½</button>
+<div class="row"><button id="pplay">▶ Putar</button><button id="pstop">■ Stop</button><button id="ploop" aria-pressed="false">Ulang terus</button><span class="note">Transpose</span><button id="pdn">−½</button><button id="pup">+½</button><span class="note" id="ptv"></span><button id="prs" hidden>Kembali ke kunci asli</button>
 <select id="pkey" aria-label="Pindah kunci" style="font:16px Inter,sans-serif;height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px"></select></div>
-<div class="row" id="pch"></div>
+<div class="row" id="pch"></div><div id="psheet"></div>
 </div></section>
 <section class="band lac"><div class="wrap">
 <div><div class="nm" id="pnm" style="font-size:clamp(34px,5vw,54px)"></div><p class="tn" id="pnd"></p><div class="row"><button id="popen">Buka di keyboard chord</button></div><div class="staff paper" id="pst"></div></div>
@@ -441,13 +448,13 @@ th{font-weight:600;color:var(--mute)}
 <main id="vG7" hidden>
 <section class="band" style="padding-top:0"><div class="wrap">
 <h2>Progresi gitar</h2>
-<p class="note">Ketik chord lagu dipisah spasi, misalnya <b>C G/B Am F</b>, pilih pola genjreng atau petik, lalu putar. Satu chord = satu birama, mengikuti tempo di atas. Diagram chord berganti sesuai yang sedang dimainkan.</p>
-<input id="gpin" class="inp" aria-label="Progresi chord gitar" autocomplete="off" spellcheck="false" style="margin-top:8px"><p class="err" id="gpe" hidden></p>
-<div class="row"><select id="gppat" class="sel" aria-label="Pola"></select><button id="gpp">▶ Putar</button><button id="gpst">■ Stop</button><button id="gploop" aria-pressed="false">Ulang terus</button><span class="note">Transpose</span><button id="gpd">−½</button><button id="gpu">+½</button></div>
-<div class="row"><span class="note">Contoh progresi</span><span id="gpgen" class="row" style="margin:0"></span></div>
+<p class="note">Ketik chord lagu dipisah spasi, misalnya <b>C G/B Am F</b>, atau paste chord beserta liriknya. Lirik tetap tersusun di bawah chordnya dan ikut saat ditranspose. Pilih pola genjreng atau petik, lalu putar. Satu chord = satu birama, mengikuti tempo di atas. Diagram chord berganti sesuai yang sedang dimainkan.</p>
+<textarea id="gpin" class="ta" rows="2" aria-label="Progresi chord gitar atau chord dan lirik" autocomplete="off" spellcheck="false" style="margin-top:8px" placeholder="Ketik chord: C G/B Am F&#10;atau paste chord beserta liriknya (seperti di situs chord), tiap baris chord di atas baris liriknya."></textarea><p class="err" id="gpe" hidden></p>
+<div class="row"><select id="gppat" class="sel" aria-label="Pola"></select><button id="gpp">▶ Putar</button><button id="gpst">■ Stop</button><button id="gploop" aria-pressed="false">Ulang terus</button><span class="note">Transpose</span><button id="gpd">−½</button><button id="gpu">+½</button><span class="note" id="gptv"></span><button id="gprs" hidden>Kembali ke kunci asli</button></div>
+<div id="gpsheet"></div><div class="row"><span class="note">Contoh progresi</span><span id="gpgen" class="row" style="margin:0"></span></div>
 </div></section>
 <section class="band lac"><div class="wrap"><div><div class="nm" id="gpnm"></div><div id="gpnx" style="max-width:220px;margin-top:12px"></div></div><div id="gpcur"></div></div></section>
-<section class="band"><div class="wrap"><h2>Semua chord di progresi</h2><p class="note">Klik untuk melihat dan mendengar satu chord.</p><div class="gcards" id="gpch"></div></div></section>
+<section class="band"><div class="wrap"><h2 id="gpchh">Semua chord di progresi</h2><p class="note">Klik untuk melihat dan mendengar satu chord.</p><div class="gcards" id="gpch"></div></div></section>
 </main>
 <main id="vG8" hidden>
 <section class="band" style="padding-top:0"><div class="wrap"><h2>Latihan gitar</h2>
@@ -503,10 +510,10 @@ th{font-weight:600;color:var(--mute)}
 </main>
 <main id="vB4" hidden>
 <section class="band" style="padding-top:0"><div class="wrap"><h2>Progresi bass</h2>
-<p class="note">Ketik chord lagu dipisah spasi, misalnya <b>C G Am F</b>. Pilih pola, lalu putar. Satu chord = satu birama 4/4. Pola walking bass otomatis mendekati nada dasar chord berikutnya dengan nada kromatik.</p>
-<input id="bpin" class="inp" aria-label="Progresi chord bass" autocomplete="off" spellcheck="false" style="margin-top:8px"><p class="err" id="bpe" hidden></p>
-<div class="row"><select id="bppat" class="sel" aria-label="Pola bass"></select><button id="bpp">▶ Putar</button><button id="bpst">■ Stop</button><button id="bploop" aria-pressed="false">Ulang terus</button><button id="bpchd" aria-pressed="false">Iringi dengan gitar</button><span class="note">Transpose</span><button id="bpd">−½</button><button id="bpu">+½</button></div>
-<div class="row"><span class="note">Contoh progresi</span><span id="bpgen" class="row" style="margin:0"></span></div></div></section>
+<p class="note">Ketik chord lagu dipisah spasi, misalnya <b>C G Am F</b>, atau paste chord beserta liriknya (lirik tetap tersusun di bawah chordnya). Pilih pola, lalu putar. Satu chord = satu birama 4/4. Pola walking bass otomatis mendekati nada dasar chord berikutnya dengan nada kromatik.</p>
+<textarea id="bpin" class="ta" rows="2" aria-label="Progresi chord bass atau chord dan lirik" autocomplete="off" spellcheck="false" style="margin-top:8px" placeholder="Ketik chord: C G/B Am F&#10;atau paste chord beserta liriknya (seperti di situs chord), tiap baris chord di atas baris liriknya."></textarea><p class="err" id="bpe" hidden></p>
+<div class="row"><select id="bppat" class="sel" aria-label="Pola bass"></select><button id="bpp">▶ Putar</button><button id="bpst">■ Stop</button><button id="bploop" aria-pressed="false">Ulang terus</button><button id="bpchd" aria-pressed="false">Iringi dengan gitar</button><span class="note">Transpose</span><button id="bpd">−½</button><button id="bpu">+½</button><span class="note" id="bptv"></span><button id="bprs" hidden>Kembali ke kunci asli</button></div>
+<div id="bpsheet"></div><div class="row"><span class="note">Contoh progresi</span><span id="bpgen" class="row" style="margin:0"></span></div></div></section>
 <section class="band" style="padding-top:0"><div class="wrap"><div class="row" id="bpch" style="margin-top:0"></div><div class="nm" id="bpnm" style="font-size:clamp(30px,4.5vw,46px);margin-top:14px"></div><p class="note" id="bpnt"></p><div class="scroll"><div id="bpfb"></div></div></div></section>
 </main>
 <main id="vB5" hidden>
@@ -616,7 +623,7 @@ const T=[
 {g:'Dominan altered',id:'7alt',s:'7alt',n:'Altered (5 nada)',t:[[1,0],[3,4],[7,10],[9,15],[13,20]],full:'1 – 3 – ♭7 + ♭9/♯9/♭5/♯5',om:'voicing umum memakai ♯9 dan ♭13',al:['alt']}
 ];
 const TY=Object.fromEntries(T.map(x=>[x.id,x]));
-let st={gtun:'std',glh:false,gbass:-1,gprog2:'C G Am F',gpp:'s1',gploop:false,gqm:1,gql:1,sus:true,snd:'grand',vol:1,gfr:[-1,3,2,0,1,0],inst:'p',gtab:1,gl:0,ga:0,gty:'maj',gv:0,gsc:'major',gfl:1,gf7:false,gprog:'E♭ B♭ Cm A♭',gcap:null,l:0,a:0,ty:'maj',inv:0,pref:'s',tab:1,kl:0,ka:0,mode:1,sc:'major',bpm:90,ts:4,prog:'C G Am F',loop:false,qm:1,ql:1,qc:0,qt:0,qs:0,ii:8,tmode:1,soct:2,bvoc:'full',bsens:2,bcl:2,bsel:0,btgt:0,bcm:false,bsnd:'',bview:1,bzoom:1};
+let st={utun:'std',ufr:[0,0,0,3],utab:1,gtun:'std',glh:false,gbass:-1,gprog2:'C G Am F',gpp:'s1',gploop:false,gqm:1,gql:1,sus:true,snd:'grand',vol:1,gfr:[-1,3,2,0,1,0],inst:'p',gtab:1,gl:0,ga:0,gty:'maj',gv:0,gsc:'major',gfl:1,gf7:false,gprog:'E♭ B♭ Cm A♭',gcap:null,l:0,a:0,ty:'maj',inv:0,pref:'s',tab:1,kl:0,ka:0,mode:1,sc:'major',bpm:90,ts:4,prog:'C G Am F',loop:false,qm:1,ql:1,qc:0,qt:0,qs:0,ii:8,tmode:1,soct:2,bvoc:'full',bsens:2,bcl:2,bsel:0,btgt:0,bcm:false,bsnd:'',bview:1,bzoom:1};
 try{const s=JSON.parse(localStorage.getItem('chordkb')||'null');if(s&&TY[s.ty])st=Object.assign(st,s)}catch(e){}
 const save=()=>{try{localStorage.setItem('chordkb',JSON.stringify(st))}catch(e){}if(typeof updateHash=='function')updateHash()};
 const $=id=>document.getElementById(id);
@@ -665,7 +672,7 @@ function outNode(){if(MASTER)return MASTER;if(st.safe){const g=ac.createGain();g
   const rg=ac.createGain();rg.gain.value=.14;REVB=rg;const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=38;hp.Q.value=.7;const ls=ac.createBiquadFilter();ls.type='lowshelf';ls.frequency.value=140;ls.gain.value=-4;const rhp=ac.createBiquadFilter();rhp.type='highpass';rhp.frequency.value=250;mg.connect(hp).connect(ls).connect(comp);if(!LITE()){const len=Math.floor(ac.sampleRate*1.4),ir=ac.createBuffer(2,len,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2)}const rv=ac.createConvolver();rv.buffer=ir;mg.connect(rhp).connect(rv);rv.connect(rg).connect(comp)}const lim=ac.createDynamicsCompressor();lim.threshold.value=-4;lim.knee.value=4;lim.ratio.value=12;lim.attack.value=.002;lim.release.value=.3;const sh=ac.createWaveShaper(),cv=new Float32Array(2048);for(let i=0;i<2048;i++){const x=i/1023.5-1;const ax=Math.abs(x);cv[i]=ax<.8?x:Math.sign(x)*(.8+.18*Math.tanh((ax-.8)/.18))}sh.curve=cv;const og=ac.createGain();og.gain.value=.85;comp.connect(lim).connect(og).connect(sh).connect(ac.destination);try{MAN=ac.createAnalyser();MAN.fftSize=2048;sh.connect(MAN)}catch(x){MAN=null}MASTER=mg;return mg}catch(x){const g=ac.createGain();g.gain.value=st.vol??1;g.connect(ac.destination);MASTER=g;return g}}
 function silenceCheck(){if(STEST||st.safe||!MAN)return;STEST=true;setTimeout(()=>{try{const a=new Float32Array(MAN.fftSize);MAN.getFloatTimeDomainData(a);let mx=0;for(const v of a)mx=Math.max(mx,Math.abs(v));if(mx<1e-5&&ac.state=='running'){st.safe=true;try{MASTER.disconnect()}catch(x){}MASTER=null;save();const n=$('sndwarn');if(n){n.hidden=false}}}catch(x){}},350)}
 const SND={grand:'Grand piano (jelas)',bright:'Piano cerah',epiano:'Electric piano',soft:'Piano lembut',organ:'Organ',lite:'Ringan (untuk HP Android / lama)'};
-function tone(m,t,d=1.8,v=.16,dest,nosus){if(!nosus&&st.sus!==false&&st.inst!='g')d=Math.max(d*1.8,2.8);
+function tone(m,t,d=1.8,v=.16,dest,nosus){if(!nosus&&st.sus!==false&&!isG())d=Math.max(d*1.8,2.8);
   const f=440*2**((m-69)/12),pre=st.snd||'grand',out=ac.createGain(),rel=ac.createGain(),lp=ac.createBiquadFilter();t=Math.max(t,ac.currentTime);
   lp.type='lowpass';lp.Q.value=.7;out.connect(lp).connect(rel).connect(dest||outNode());rel.gain.setValueAtTime(1,t+d);rel.gain.linearRampToValueAtTime(0,t+d+.18);const end=t+d+.25,osc=[];
   const lowF=Math.max(0,Math.min(1,(m-36)/60)),body=4.2-3*lowF;
@@ -1050,17 +1057,35 @@ function findType(suf){suf=normS(suf);let t=T.find(x=>[x.s.trim(),...(x.al||[])]
 function parseChord(tok){const m=tok.match(/^([A-Ga-g])([#♯b♭]?)([^/]*)(?:\/([A-Ga-g])([#♯b♭]?))?$/);if(!m)return null;const t=findType(m[3]);if(!t)return null;const acc=x=>/[#♯]/.test(x)?1:x?-1:0;
   return{l:L.indexOf(m[1].toUpperCase()),a:acc(m[2]),t,suf:m[3],bl:m[4]?L.indexOf(m[4].toUpperCase()):null,ba:m[4]?acc(m[5]):0}}
 
+/* lembar lagu: chord + lirik */
+const SLAB=/^(intro|int|verse|vers|reff?|chorus|bridge|outro|interlude|inter|pre-?chorus|pre-?reff?|coda|ending|musik|music|solo|instrumen(tal)?|fill|repeat|rep|bait|part|riff|overture|bagian|ulang|end)\d*:?$/i;
+const SIGN=/^(\|+|-+|–|—|\/+|:|x?\d+x?|\(?x?\d+x?\)?|\.+|\*+|=+|>+)$/i;
+function sTok(raw,start){const m=raw.match(/^([(\[{"']*)(.*?)([.,;:)\]}"'!?]*)$/);const core=m[2];return{raw,start,pre:m[1],core,post:m[3],p:core?parseChord(core):null}}
+function sCls(line){const toks=[];const re=/\S+/g;let m;while(m=re.exec(line))toks.push(sTok(m[0],m.index));if(!toks.length)return{type:'e',raw:line,toks};
+  let ch=0,up=0,wd=0;toks.forEach(t=>{if(t.p){ch++;if(/^[A-G]/.test(t.core))up++;t.k='c'}else if(!t.core||SIGN.test(t.raw)||SLAB.test(t.core)||SLAB.test(t.raw)){t.k='s'}else{t.k='w';wd++}});
+  return{type:ch>0&&(wd==0||(up>=2*wd&&up>=2))?'c':'l',raw:line,toks}}
+function songLines(text){const out=[];for(let line of String(text||'').replace(/\r/g,'').split('\n')){line=line.replace(/\t/g,'    ');
+    if(/\[[^\]]+\]/.test(line)){const re=/\[([^\]]+)\]/g;let m,last=0,ly='',ok=true;const chs=[];while((m=re.exec(line))){ly+=line.slice(last,m.index);if(!parseChord(m[1].trim())){ok=false;break}chs.push({col:ly.length,name:m[1].trim()});last=re.lastIndex}
+      if(ok&&chs.length){ly+=line.slice(last);let cl='';chs.forEach(c=>{if(cl.length<c.col)cl+=' '.repeat(c.col-cl.length);else if(cl)cl+=' ';cl+=c.name});out.push(sCls(cl));if(ly.trim())out.push({type:'l',raw:ly,toks:[]});continue}}
+    out.push(sCls(line))}return out}
+const isSong=text=>String(text||'').split('\n').filter(x=>x.trim()).length>1||songLines(text).some(l=>l.type=='l');
+function songChords(text){const list=[],bad=[];songLines(text).forEach(l=>{if(l.type!='c')return;l.toks.forEach(t=>{if(t.k=='c')list.push({p:t.p,tok:t.core});else if(t.k=='w')bad.push(t.raw)})});return{list,bad}}
+function songMap(text,f){return songLines(text).map(l=>{if(l.type!='c')return l.raw.replace(/\s+$/,'');let o='';l.toks.forEach(t=>{const nt=t.k=='c'?t.pre+f(t.p,t.core)+t.post:t.raw;if(o.length<t.start)o+=' '.repeat(t.start-o.length);else if(o.length)o+=' ';o+=nt});return o}).join('\n')}
+function trName(p,n,set){const r=set[(pcOf(p.l,p.a)+n+120)%12];let o=nm(r[0],r[1])+p.suf.replace(/#/g,'♯');if(p.bl!=null){const bb=set[(pcOf(p.bl,p.ba)+n+120)%12];o+='/'+nm(bb[0],bb[1])}return o}
+function songSheet(text,attr){let k=0;return`<pre class="sheet">${songLines(text).map(l=>{if(l.type=='e')return'';if(l.type=='l')return esc(l.raw);let h='',col=0;l.toks.forEach(t=>{if(col<t.start){h+=' '.repeat(t.start-col);col=t.start}else if(col){h+=' ';col++}h+=t.k=='c'?`${esc(t.pre)}<b class="sc" ${attr}="${k++}">${esc(t.core)}</b>${esc(t.post)}`:`<span class="ss">${esc(t.raw)}</span>`;col+=t.raw.length});return h}).join('\n')}</pre>`}
+function taRows(el,v){el.rows=Math.min(6,Math.max(2,String(v||'').split('\n').length+1))}
 /* progresi */
 const GEN=[['Pop (I–V–vi–IV)','C G Am F'],['Ballad (I–vi–ii–V)','C Am Dm G'],['Canon / Pachelbel','C G/B Am Em/G F C/E F G'],['Doo-wop 50-an (I–vi–IV–V)','C Am F G'],['Epic / sendu (vi–IV–I–V)','Am F C G'],['Royal road J-pop (IV–V–iii–vi)','Fmaj7 G7 Em7 Am'],['Lagu anak (I–IV–V–I)','C F G C'],['Gospel 1-4-6-2-5','Cmaj7 Fmaj7 Am7 Dm7 G7'],['Gospel turnaround','C C7/E F F#dim7 C/G A7 Dm7 G7'],['Jazz ii–V–I','Dm7 G7 Cmaj7 Cmaj7'],['Jazz turnaround (I–vi–ii–V)','Cmaj7 A7 Dm7 G7'],['Jazz minor ii–V–i','Dm7b5 G7b9 Cm(maj7) Cm6'],['Blues 12 bar','C7 C7 C7 C7 F7 F7 C7 C7 G7 F7 C7 G7'],['Blues minor 12 bar','Cm7 Cm7 Cm7 Cm7 Fm7 Fm7 Cm7 Cm7 Ab7 G7 Cm7 G7'],['Rock (I–♭VII–IV–I)','C Bb F C'],['R&B / neo-soul','Fmaj9 Em7 Dm9 Cmaj9'],['Neo-soul ii–V–I','Dm9 G13 Cmaj9 A7b9'],['Andalusian / flamenco','Am G F E'],['Dangdut (pola dasar)','Am Dm Am E Am'],['Minor sedih (i–iv–v–i)','Am Dm Em Am'],['Keroncong (pola dasar, disederhanakan)','C G7 C C7 F G7 C'],['Lydian / musik film','C D/C C D/C']];
 let PG=[],pSel=0,pTimers=[],pGain=null,pPlaying=false;
-function progParse(){const toks=st.prog.split(/[\s,|]+/).filter(x=>x&&x!='-');const bad=[],out=[];
-  toks.forEach(tok=>{const p=parseChord(tok);if(!p){bad.push(tok);return}const c=chord(p.l,p.a,p.t.id);let bass=c.tones[0];
+function progParse(){const sc=songChords(st.prog),bad=sc.bad,out=[];
+  sc.list.forEach(({p})=>{const c=chord(p.l,p.a,p.t.id);let bass=c.tones[0];
     if(p.bl!=null){const bpc=pcOf(p.bl,p.ba);bass=c.tones.find(t=>t.pc==bpc)||{d:0,pc:bpc,l:p.bl,a:p.ba,name:nm(p.bl,p.ba)}}
     out.push({p,c,bass,sym:c.sym+(p.bl!=null?'/'+nm(p.bl,p.ba):''),pcs:c.tones.map(t=>t.pc)})});
   const vl=voiceLead(out.map(x=>({pcs:x.pcs.length>4?x.pcs.slice(0,4):x.pcs})));out.forEach((x,i)=>x.v=vl[i]);return{out,bad}}
 function renderProg(){
-  if($('pin').value!==st.prog)$('pin').value=st.prog;
-  const{out,bad}=progParse();PG=out;if(pSel>=PG.length)pSel=0;
+  if($('pin').value!==st.prog){$('pin').value=st.prog;taRows($('pin'),st.prog)}
+  const{out,bad}=progParse();PG=out;if(pSel>=PG.length)pSel=0;const song=isSong(st.prog);$('pch').hidden=song;$('psheet').innerHTML=song?songSheet(st.prog,'data-pi'):'';
+  $('ptv').textContent=st.ptn?`Transpose ${st.ptn>0?'+':''}${st.ptn} dari aslinya`:'';$('prs').hidden=!st.ptn;
   const e=$('pe');e.hidden=!bad.length;e.textContent=bad.length?`Tidak dikenali: ${bad.join(', ')}. Contoh penulisan: C, F#m, Bbmaj7, G/B, Dm7b5.`:'';
   $('pch').innerHTML=PG.map((x,i)=>`<button class="pc${i==pSel?' on':''}" data-pi="${i}">${esc(x.sym)}<small>bentuk ${x.v.r+1}</small></button>`).join('<span class="note">→</span>');
   const k0=PG[0]?PG[0].c.rp:-1;
@@ -1072,7 +1097,7 @@ function showPc(i){const x=PG[i];if(!x){$('pnm').textContent='—';$('pnd').text
   const{rh,b}=pNotes(x);$('pnm').textContent=x.sym;$('pnd').textContent=`Birama ${i+1} dari ${PG.length} · kiri ${b.t.name}, kanan ${rh.map(n=>n.t.name).join(' – ')} (bentuk ${x.v.r+1})`;
   const mk={};rh.forEach(n=>mk[n.m]={r:false,n:n.t.name});mk[b.m]={r:true,n:b.t.name};kb($('pkb'),36,83,mk,true);
   staff($('pst'),[nq(b.m,b.t),...rh.map(n=>nq(n.m,n.t))]);
-  document.querySelectorAll('#pch .pc').forEach((el,j)=>el.classList.toggle('on',j==i));}
+  document.querySelectorAll('#pch .pc').forEach((el,j)=>el.classList.toggle('on',j==i));document.querySelectorAll('#psheet .sc').forEach(el=>el.classList.toggle('on',+el.dataset.pi==i));}
 function stopProg(){pPlaying=false;pTimers.forEach(clearTimeout);pTimers=[];if(pGain){try{pGain.disconnect()}catch(e){}pGain=null}$('pplay').textContent='▶ Putar'}
 function playProgB(){if(!PG.length||!aud())return;stopProg();pPlaying=true;$('pplay').textContent='▶ Diputar…';pGain=ac.createGain();pGain.connect(outNode());
   const run=()=>{const t0=ac.currentTime+.08,bd=barDur(),bt=st.ts==6?eighth()*3:beatDur(),nb=st.ts==6?2:st.ts;
@@ -1080,8 +1105,8 @@ function playProgB(){if(!PG.length||!aud())return;stopProg();pPlaying=true;$('pp
     pTimers.push(setTimeout(()=>{if(!pPlaying)return;if(st.loop)run();else stopProg()},(t0-ac.currentTime+PG.length*bd)*1000))};
   run()}
 const FLATK=[5,10,3,8,1];
-function transpose(n){const toks=st.prog.split(/(\s+)/);if(!PG.length)return;const f=PG[0];let k=(f.c.rp+n+120)%12;const minor=/^m(?!aj)/.test(f.p.t.s)||['dim','m7b5'].includes(f.p.t.id);const mk=minor?(k+3)%12:k;const set=FLATK.includes(mk)?FL:SH;
-  st.prog=toks.map(tok=>{if(/^\s+$/.test(tok)||!tok)return tok;const p=parseChord(tok);if(!p)return tok;const r=set[(pcOf(p.l,p.a)+n+120)%12];let o=nm(r[0],r[1])+p.suf.replace(/#/g,'♯');if(p.bl!=null){const bb=set[(pcOf(p.bl,p.ba)+n+120)%12];o+='/'+nm(bb[0],bb[1])}return o}).join('');
+function transpose(n){if(!PG.length)return;st.ptn=(((st.ptn||0)+n)%12+18)%12-6;const f=PG[0];let k=(f.c.rp+n+120)%12;const minor=/^m(?!aj)/.test(f.p.t.s)||['dim','m7b5'].includes(f.p.t.id);const mk=minor?(k+3)%12:k;const set=FLATK.includes(mk)?FL:SH;
+  st.prog=songMap(st.prog,p=>trName(p,n,set));
   renderProg()}
 function renderGen(){$('pgen').innerHTML=GEN.map((g,i)=>`<div class="vcard"><b class="vn">${esc(g[0])}</b><span class="ch">${esc(g[1])}</span><div class="row" style="margin-top:0"><button data-gu="${i}">Pakai</button></div></div>`).join('')}
 
@@ -1144,20 +1169,50 @@ function answer(i){if(!Q||Q.done)return;Q.pick=Q.opts[i];Q.done=true;st.qt++;if(
 
 /* ===== gitar ===== */
 const TUNS={std:['Standar (E A D G B E)',[40,45,50,55,59,64]],half:['Turun ½ nada (E♭ A♭ D♭ G♭ B♭ E♭)',[39,44,49,54,58,63]],whole:['Turun 1 nada (D G C F A D)',[38,43,48,53,57,62]],dropD:['Drop D (D A D G B E)',[38,45,50,55,59,64]],openG:['Open G (D G D G B D)',[38,43,50,55,59,62]],openD:['Open D (D A D F♯ A D)',[38,45,50,54,57,62]],dadgad:['DADGAD (D A D G A D)',[38,45,50,55,57,62]]};
+const UTUNS={std:['Standar, G tinggi (G C E A)',[67,60,64,69]],lowG:['G rendah (G C E A)',[55,60,64,69]],D:['Tuning D (A D F♯ B)',[69,62,66,71]],bari:['Bariton (D G B E)',[50,55,59,64]]};
 let GT=[40,45,50,55,59,64];const GVC={};
-function setTun(){GT=(TUNS[st.gtun]||TUNS.std)[1].slice()}
-const tunShift=()=>{const d=GT.map((m,i)=>m-TUNS.std[1][i]);return d.every(x=>x==d[0])?d[0]:null};
-const gsl=i=>{const n=nameOfPc(GT[i]%12);return i==5&&GT[5]%12==GT[0]%12?n.toLowerCase():n};
+function isG(){return st.inst=='g'||st.inst=='u'}
+function UKE(){return st.inst=='u'}
+const NS=()=>GT.length,IX=()=>[...Array(GT.length).keys()],CT=()=>(UKE()?st.utab:st.gtab)||1;
+function setTun(){GT=UKE()?(UTUNS[st.utun]||UTUNS.std)[1].slice():(TUNS[st.gtun]||TUNS.std)[1].slice()}
+const tunShift=()=>{const S=UKE()?UTUNS.std[1]:TUNS.std[1];if(GT.length!=S.length)return null;const d=GT.map((m,i)=>((m-S[i])%12+12)%12);return d.every(x=>x==d[0])?(d[0]>6?d[0]-12:d[0]):null};
+const gsl=i=>{const L=GT.length-1,n=nameOfPc(GT[i]%12);return !UKE()&&i==L&&GT[L]%12==GT[0]%12?n.toLowerCase():n};
+const ORD=()=>IX().sort((a,b)=>GT[a]-GT[b]);
+function FR(){if(UKE()){if(!Array.isArray(st.ufr)||st.ufr.length!=NS())st.ufr=[0,0,0,3];return st.ufr}if(!Array.isArray(st.gfr)||st.gfr.length!=NS())st.gfr=[-1,3,2,0,1,0];return st.gfr}
+function setFR(a){if(UKE())st.ufr=a;else st.gfr=a}
 const KS={};
-function ksBuf(m){if(KS[m])return KS[m];const sr=ac.sampleRate,f=440*2**((m-69)/12),N=Math.max(2,Math.round(sr/f)),len=Math.floor(sr*2.8),b=ac.createBuffer(1,len,sr),y=b.getChannelData(0);
-  let pv=0;for(let i=0;i<N;i++){const r=Math.random()*2-1;pv=pv*.45+r*.55;y[i]=pv}
-  const dec=m<52?.9975:m<64?.9965:.995;for(let i=N;i<len;i++)y[i]=dec*.5*(y[i-N]+y[i-N+1]);
-  let mx=0;for(let i=0;i<N*4&&i<len;i++)mx=Math.max(mx,Math.abs(y[i]));const k=mx?.6/mx:1;for(let i=0;i<len;i++)y[i]*=k;KS[m]=b;return b}
+function ksBuf(m){const u=UKE(),key=(u?'u':'')+m;if(KS[key])return KS[key];const sr=ac.sampleRate,f=440*2**((m-69)/12),N=Math.max(2,Math.round(sr/f)),len=Math.floor(sr*2.8),b=ac.createBuffer(1,len,sr),y=b.getChannelData(0);
+  let pv=0;for(let i=0;i<N;i++){const r=Math.random()*2-1;pv=u?pv*.62+r*.38:pv*.45+r*.55;y[i]=pv}
+  const dec=u?(m<64?.9955:.994):m<52?.9975:m<64?.9965:.995;for(let i=N;i<len;i++)y[i]=dec*.5*(y[i-N]+y[i-N+1]);
+  let mx=0;for(let i=0;i<N*4&&i<len;i++)mx=Math.max(mx,Math.abs(y[i]));const k=mx?.6/mx:1;for(let i=0;i<len;i++)y[i]*=k;KS[key]=b;return b}
 function gtone(m,t,d,v=.15,dest){const src=ac.createBufferSource(),g=ac.createGain();src.buffer=ksBuf(m);g.gain.value=v*1.6;src.connect(g).connect(dest||outNode());src.start(Math.max(t,ac.currentTime))}
 const OPEN=[[0,'maj'],[9,'maj'],[7,'maj'],[4,'maj'],[2,'maj'],[9,'min'],[4,'min'],[2,'min'],[9,'7'],[4,'7'],[2,'7'],[7,'7'],[0,'7'],[11,'7'],[9,'m7'],[4,'m7'],[2,'m7'],[0,'maj7'],[5,'maj7'],[9,'maj7'],[2,'maj7'],[9,'sus4'],[2,'sus4'],[4,'sus4'],[9,'sus2'],[2,'sus2'],[0,'add9'],[7,'6'],[4,'m6']];
 const GOPEN={'0maj':'x32010','9maj':'x02220','7maj':'320003','4maj':'022100','2maj':'xx0232','9min':'x02210','4min':'022000','2min':'xx0231','97':'x02020','47':'020100','27':'xx0212','77':'320001','07':'x32310','117':'x21202','9m7':'x02010','4m7':'020000','2m7':'xx0211','0maj7':'x32000','5maj7':'xx3210','9maj7':'x02120','2maj7':'xx0222','7maj7':'320002','9sus4':'x02230','2sus4':'xx0233','4sus4':'022200','9sus2':'x02200','2sus2':'xx0230','0add9':'x32030','76':'320000','4m6':'022020','9m6':'x02212','2m6':'xx0201'};
 const GSHAPE={E:{maj:[0,2,2,1,0,0],min:[0,2,2,0,0,0],'7':[0,2,0,1,0,0],m7:[0,2,0,0,0,0],sus4:[0,2,2,2,0,0],'7sus4':[0,2,0,2,0,0],maj7:[0,null,1,1,0,null],m6:[0,null,-1,0,0,null],'6':[0,null,-1,1,0,null]},A:{maj:[null,0,2,2,2,0],min:[null,0,2,2,1,0],'7':[null,0,2,0,2,0],m7:[null,0,2,0,1,0],maj7:[null,0,2,1,2,0],sus4:[null,0,2,2,3,0],sus2:[null,0,2,2,0,0],'7sus4':[null,0,2,0,3,0],m7b5:[null,0,1,0,1,null],dim7:[null,0,1,2,1,2],dim:[null,0,1,2,1,null],'6':[null,0,2,2,2,2],m6:[null,0,2,2,1,2],add9:[null,0,2,4,2,0],aug:[null,0,3,2,2,null],'9':[null,0,-1,0,0,null],mmaj7:[null,0,2,1,1,0]}};
-function gVoicings(rp,id,bass){if(bass==null||bass<0)bass=rp;const key=st.gtun+'|'+rp+'|'+id+'|'+bass;if(GVC[key])return GVC[key];
+const UGOPEN={'0maj':'0003','07':'0001','0min':'0333','0m7':'3333','0maj7':'0002','0sus4':'0013','0sus2':'0233','06':'0000','0add9':'0203','0aug':'1003','1maj':'1114','1min':'1104','17':'1112','2maj':'2220','2min':'2210','27':'2223','2m7':'2213','2maj7':'2224','2sus4':'0230','2sus2':'2200','26':'2222','3maj':'0331','3min':'3321','37':'3334','4maj':'4442','4min':'0432','47':'1202','4m7':'0202','4maj7':'1302','4sus4':'4400','5maj':'2010','5min':'1013','57':'2313','5m7':'1313','5maj7':'2413','56':'2213','6maj':'3121','6min':'2120','67':'3424','6m7':'2424','7maj':'0232','7min':'0231','77':'0212','7m7':'0211','7maj7':'0222','7sus4':'0233','7sus2':'0230','76':'0202','8maj':'5343','8min':'4342','87':'1323','9maj':'2100','9min':'2000','97':'0100','9m7':'0000','9maj7':'1100','9sus4':'2200','9sus2':'2402','10maj':'3211','10min':'3111','107':'1211','10m7':'1111','10maj7':'3210','11maj':'4322','11min':'4222','117':'2322','11m7':'2222','11maj7':'3322'};
+const UOPEN=[[0,'maj'],[7,'maj'],[9,'min'],[5,'maj'],[9,'maj'],[2,'maj'],[4,'min'],[2,'min'],[7,'min'],[9,'7'],[0,'7'],[7,'7'],[2,'7'],[4,'7'],[9,'m7'],[2,'m7'],[4,'m7'],[0,'maj7'],[7,'maj7'],[9,'maj7'],[0,'6'],[0,'sus4'],[7,'sus4'],[9,'sus4'],[2,'sus4'],[0,'add9'],[10,'maj'],[0,'min']];
+const OPENL=()=>UKE()?UOPEN:OPEN;
+function uVoicings(rp,id,bass){const ts=TY[id].t,pcs=ts.map(x=>(rp+x[1])%12);
+  const pr=([d,s2])=>d==3||d==2||d==4?0:(d==5&&s2!=7)?1:(d==7||d==6)?1:d>7?2-d/100:d==1?3:4;
+  const uniq=[...new Set([...ts].sort((a,b)=>pr(a)-pr(b)).map(x=>(rp+x[1])%12))],pset=new Set([...pcs,bass]);
+  const run=k=>{let req=uniq.slice(0,k);if(!req.includes(bass)){req=req.slice(0,Math.min(req.length,3));req.push(bass)}const res=[];let bonus=0;
+    const evalV=fr=>{if(fr.some(f=>f<0))return;const pres=new Set(fr.map((f,i)=>(GT[i]+f)%12));if(!req.every(p=>pres.has(p)))return;
+      const fs=IX().filter(i=>fr[i]>0);let minF=99,maxF=0;fs.forEach(i=>{minF=Math.min(minF,fr[i]);maxF=Math.max(maxF,fr[i])});if(fs.length&&maxF-minF>3)return;
+      const opens=fr.filter(f=>f==0).length;let barre=null,fingers=fs.length;
+      if(!opens&&fs.length>=3){const at=fs.filter(i=>fr[i]==minF);if(at.length>=2&&at[at.length-1]==NS()-1){const lo=at[0];let ok=true;for(let i=lo;i<NS();i++)if(fr[i]<minF)ok=false;if(ok){barre={f:minF,lo,hi:NS()-1};fingers=1+fs.filter(i=>!(fr[i]==minF&&i>=lo)).length}}}
+      if(fingers>4)return;
+      const pit=fr.map((f,i)=>GT[i]+f),lowPc=Math.min(...pit)%12;
+      const sc=1.4*opens-.3*(fs.length?minF:0)-.35*fingers+(pres.size==new Set(pcs).size?.6:0)+(bass!=rp&&lowPc==bass?3:0)-(barre?.3:0);
+      res.push({fr:fr.slice(),minF:fs.length?minF:0,maxF,barre,sc:sc+bonus,fingers})};
+    const tk=tunShift();const go=tk!=null&&bass==rp?UGOPEN[((rp-tk)%12+12)%12+id]:null;if(go){bonus=20;evalV([...go].map(c=>+c))}bonus=0;
+    for(let base=0;base<=12;base++){const lo=base==0?1:base,hi=lo+3;const op=GT.map(o=>{const a=[];if(base==0&&pset.has(o%12))a.push(0);for(let f=lo;f<=hi;f++)if(pset.has((o+f)%12))a.push(f);return a});
+      const cur=[];const rec=s2=>{if(s2==NS()){evalV(cur);return}for(const f of op[s2]){cur[s2]=f;rec(s2+1)}};rec(0)}
+    return res};
+  let res=run(4);if(!res.length)res=run(3);
+  const seen=new Set(),out=[],reg={};res.sort((a,b)=>b.sc-a.sc);
+  for(const v of res){const k=v.fr.join(',');if(seen.has(k))continue;seen.add(k);const r=Math.floor(v.minF/3);if((reg[r]||0)>=2)continue;reg[r]=(reg[r]||0)+1;out.push(v);if(out.length>=6)break}
+  const first=out.shift();out.sort((a,b)=>a.minF-b.minF||b.sc-a.sc);if(first)out.unshift(first);return out}
+function gVoicings(rp,id,bass){if(bass==null||bass<0)bass=rp;const key=(UKE()?'u'+st.utun:st.gtun)+'|'+rp+'|'+id+'|'+bass;if(GVC[key])return GVC[key];if(UKE())return GVC[key]=uVoicings(rp,id,bass);
   const ts=TY[id].t,n=ts.length,pcs=ts.map(x=>(rp+x[1])%12),opt=new Set();
   if(n>=4)ts.forEach(([d,s2],i)=>{if(d==5&&s2==7)opt.add(pcs[i])});if(n>=5)ts.forEach(([d],i)=>{if(d==9||d==11)opt.add(pcs[i])});
   const req=[...new Set([...pcs.filter(p=>!opt.has(p)),bass])],pset=new Set([...pcs,bass]),res=[];
@@ -1177,7 +1232,7 @@ function gVoicings(rp,id,bass){if(bass==null||bass<0)bass=rp;const key=st.gtun+'
   const seen=new Set(),out=[],reg={};res.sort((a,b)=>b.sc-a.sc);
   for(const v of res){const k=v.fr.join(',');if(seen.has(k))continue;seen.add(k);const r=Math.floor(v.minF/3);if((reg[r]||0)>=2)continue;reg[r]=(reg[r]||0)+1;out.push(v);if(out.length>=6)break}
   const first=out.shift();out.sort((a,b)=>a.minF-b.minF||b.sc-a.sc);if(first)out.unshift(first);GVC[key]=out;return out}
-function gFingers(v){const f=new Array(6).fill(null),fr=v.fr;let list=[];for(let i=0;i<6;i++)if(fr[i]>0)list.push(i);
+function gFingers(v){const f=new Array(NS()).fill(null),fr=v.fr;let list=[];for(let i=0;i<NS();i++)if(fr[i]>0)list.push(i);
   if(v.barre){list.forEach(i=>{if(fr[i]==v.barre.f&&i>=v.barre.lo&&i<=v.barre.hi)f[i]=1});list=list.filter(i=>f[i]==null);list.sort((a,b)=>fr[a]-fr[b]||a-b);list.forEach((i,k)=>f[i]=2+k)}
   else{list.sort((a,b)=>fr[a]-fr[b]||a-b);list.forEach((i,k)=>f[i]=1+k)}return f}
 function mirror(s,W){if(!st.glh)return s;const i=s.indexOf('>')+1,head=s.slice(0,i),body=s.slice(i,s.lastIndexOf('</svg>'));
@@ -1185,21 +1240,21 @@ function mirror(s,W){if(!st.glh)return s;const i=s.indexOf('>')+1,head=s.slice(0
   return`${head}<g transform="matrix(-1 0 0 1 ${W} 0)">${b2}</g></svg>`}
 function gDiag(v,c,big){
   const W=big?220:170,H=big?272:214,x0=big?40:30,dx=big?30:22,y0=big?52:42,gap=big?36:28,r=big?12:9.5;
-  const xs=i=>x0+i*dx,fr=v.fr,mx=Math.max(...fr),start=mx<=5?1:Math.max(1,v.minF);
+  const N=NS(),L=N-1,X0=N==6?x0:(W-L*dx)/2+5,xs=i=>X0+i*dx,fr=v.fr,mx=Math.max(...fr),start=mx<=5?1:Math.max(1,v.minF);
   const nameOf=pc=>{const t=c.tones.find(q=>q.pc==pc);return t?t.name:nameOfPc(pc)};
   let s=`<svg viewBox="0 0 ${W} ${H}" class="gd" role="img" aria-label="Diagram ${esc(c.sym)}">`;
-  for(let i=0;i<6;i++)s+=`<line x1="${xs(i)}" x2="${xs(i)}" y1="${y0}" y2="${y0+5*gap}" stroke="currentColor" stroke-width="${1+(5-i)*.25}"/>`;
-  for(let k=0;k<=5;k++)s+=`<line x1="${xs(0)}" x2="${xs(5)}" y1="${y0+k*gap}" y2="${y0+k*gap}" stroke="currentColor" stroke-width="${k==0&&start==1?5:1.2}"/>`;
+  for(let i=0;i<N;i++)s+=`<line x1="${xs(i)}" x2="${xs(i)}" y1="${y0}" y2="${y0+5*gap}" stroke="currentColor" stroke-width="${N==6?1+(5-i)*.25:1.4}"/>`;
+  for(let k=0;k<=5;k++)s+=`<line x1="${xs(0)}" x2="${xs(L)}" y1="${y0+k*gap}" y2="${y0+k*gap}" stroke="currentColor" stroke-width="${k==0&&start==1?5:1.2}"/>`;
   if(start>1)s+=`<text x="${xs(0)-10}" y="${y0+gap*.62}" text-anchor="end" font-size="13" font-weight="600" fill="currentColor">${start}fr</text>`;
-  for(let i=0;i<6;i++){const y=y0-14;if(fr[i]<0)s+=`<text x="${xs(i)}" y="${y+5}" text-anchor="middle" font-size="15" fill="currentColor" opacity=".7">×</text>`;else if(fr[i]==0)s+=`<circle cx="${xs(i)}" cy="${y}" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/>`}
+  for(let i=0;i<N;i++){const y=y0-14;if(fr[i]<0)s+=`<text x="${xs(i)}" y="${y+5}" text-anchor="middle" font-size="15" fill="currentColor" opacity=".7">×</text>`;else if(fr[i]==0)s+=`<circle cx="${xs(i)}" cy="${y}" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/>`}
   const fg=gFingers(v);
   if(v.barre){const y=y0+(v.barre.f-start+.5)*gap;s+=`<rect x="${xs(v.barre.lo)-r}" y="${y-r}" width="${xs(v.barre.hi)-xs(v.barre.lo)+2*r}" height="${2*r}" rx="${r}" fill="var(--blue)"/>`}
-  for(let i=0;i<6;i++){if(fr[i]<=0)continue;const y=y0+(fr[i]-start+.5)*gap,root=(GT[i]+fr[i])%12==c.rp;const inB=v.barre&&fr[i]==v.barre.f&&i>=v.barre.lo&&i<=v.barre.hi;
+  for(let i=0;i<N;i++){if(fr[i]<=0)continue;const y=y0+(fr[i]-start+.5)*gap,root=(GT[i]+fr[i])%12==c.rp;const inB=v.barre&&fr[i]==v.barre.f&&i>=v.barre.lo&&i<=v.barre.hi;
     if(!inB||root)s+=`<circle cx="${xs(i)}" cy="${y}" r="${r}" fill="${root?'var(--red)':'var(--blue)'}"/>`;
     if(fg[i]&&(!inB||i==v.barre.lo||root))s+=`<text x="${xs(i)}" y="${y+4.5}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">${fg[i]}</text>`}
-  for(let i=0;i<6;i++)if(fr[i]>=0)s+=`<text x="${xs(i)}" y="${y0+5*gap+20}" text-anchor="middle" font-size="13" fill="currentColor" font-family="Sora,sans-serif">${esc(nameOf((GT[i]+fr[i])%12))}</text>`;
+  for(let i=0;i<N;i++)if(fr[i]>=0)s+=`<text x="${xs(i)}" y="${y0+5*gap+20}" text-anchor="middle" font-size="13" fill="currentColor" font-family="Sora,sans-serif">${esc(nameOf((GT[i]+fr[i])%12))}</text>`;
   return mirror(s+'</svg>',W)}
-function gStrum(v,t,dir,vel=.13,dest){const ix=[0,1,2,3,4,5].filter(i=>v.fr[i]>=0);if(dir=='U')ix.reverse();ix.forEach((i,k)=>gtone(GT[i]+v.fr[i],t+k*.022,1.5,vel*(dir=='U'?.75:1),dest))}
+function gStrum(v,t,dir,vel=.13,dest){if(UKE())vel*=1.25;const ix=IX().filter(i=>v.fr[i]>=0);if(dir=='U')ix.reverse();ix.forEach((i,k)=>gtone(GT[i]+v.fr[i],t+k*.022,1.5,vel*(dir=='U'?.75:1),dest))}
 const gChord=()=>{const c=chord(st.gl,st.ga,st.gty);if(st.gbass!=null&&st.gbass>=0&&st.gbass!=c.rp){const bt=c.tones.find(t=>t.pc==st.gbass);c.sym+='/'+(bt?bt.name:nameOfPc(st.gbass));c.bass=st.gbass}else c.bass=c.rp;return c};
 const gVs=()=>{const c=gChord();return gVoicings(c.rp,st.gty,c.bass)};
 function gRoots(id,cur,attr){return names().map(([l,a],pc)=>{const alt=a?(st.pref=='s'?nm(l+1,-1):nm(l-1,1)):'';return`<button ${attr}="${pc}" aria-pressed="${pc==cur}">${nm(l,a)}${alt?`<small>${alt}</small>`:''}</button>`}).join('')}
@@ -1222,29 +1277,29 @@ function renderG2(){
   $('gscs').innerHTML=gs.map(g=>`<div class="grp"><h3>${g}</h3><div class="chips">${SCL.filter(x=>x.g==g).map(x=>`<button data-gsc="${x.id}" aria-pressed="${x.id==st.gsc}">${esc(x.n)}</button>`).join('')}</div></div>`).join('');
   $('gsn').textContent=`${nm(st.l,st.a)} ${sc.n}`;$('gsd').textContent=`${N.map(n=>n.name).join(' – ')} · ${sc.d}`;
   ['gfl1','gfl2'].forEach((id,i)=>$(id).setAttribute('aria-pressed',(st.gfl||1)==i+1));
-  const PO=gPosOptions();if((st.gpos||0)>=PO.length)st.gpos=0;$('gspos').innerHTML=PO.map((o,i)=>`<option value="${i}"${i==(st.gpos||0)?' selected':''}>Mulai senar ${o.str==0?'E (6)':'A (5)'} fret ${o.f}</option>`).join('');
+  const PO=gPosOptions();if((st.gpos||0)>=PO.length)st.gpos=0;$('gspos').innerHTML=PO.map((o,i)=>`<option value="${i}"${i==(st.gpos||0)?' selected':''}>Mulai senar ${gsl(o.str)} (${NS()-o.str}) fret ${o.f}</option>`).join('');
   GPATH=new Set(gScalePath(1).map(p=>p.s+','+p.f));
-  const F=15,W=990,H=240,x0=74,fw=(W-x0-14)/F,y0=26,sg=(H-y0-34)/5,fx=f=>f==0?x0-22:x0+(f-.5)*fw;
-  let s=`<svg viewBox="0 0 ${W} ${H}" class="fb" role="img" aria-label="Fretboard ${esc(sc.n)}"><rect x="${x0}" y="${y0-8}" width="${W-x0-14}" height="${5*sg+16}" fill="var(--chip)" rx="4"/>`;
-  [3,5,7,9,15].forEach(f=>s+=`<circle cx="${x0+(f-.5)*fw}" cy="${y0+2.5*sg}" r="6" fill="var(--line)"/>`);s+=`<circle cx="${x0+11.5*fw}" cy="${y0+1.5*sg}" r="6" fill="var(--line)"/><circle cx="${x0+11.5*fw}" cy="${y0+3.5*sg}" r="6" fill="var(--line)"/>`;
-  for(let f=0;f<=F;f++)s+=`<line x1="${x0+f*fw}" x2="${x0+f*fw}" y1="${y0-8}" y2="${y0+5*sg+8}" stroke="currentColor" stroke-width="${f==0?6:1.4}" opacity="${f==0?1:.5}"/>`;
+  const NG=NS(),L=NG-1,F=15,W=990,H=NG==6?240:180,x0=74,fw=(W-x0-14)/F,y0=26,sg=(H-y0-34)/L,fx=f=>f==0?x0-22:x0+(f-.5)*fw;
+  let s=`<svg viewBox="0 0 ${W} ${H}" class="fb" role="img" aria-label="Fretboard ${esc(sc.n)}"><rect x="${x0}" y="${y0-8}" width="${W-x0-14}" height="${L*sg+16}" fill="var(--chip)" rx="4"/>`;
+  [3,5,7,9,15].forEach(f=>s+=`<circle cx="${x0+(f-.5)*fw}" cy="${y0+L/2*sg}" r="6" fill="var(--line)"/>`);s+=`<circle cx="${x0+11.5*fw}" cy="${y0+(L/2-1)*sg}" r="6" fill="var(--line)"/><circle cx="${x0+11.5*fw}" cy="${y0+(L/2+1)*sg}" r="6" fill="var(--line)"/>`;
+  for(let f=0;f<=F;f++)s+=`<line x1="${x0+f*fw}" x2="${x0+f*fw}" y1="${y0-8}" y2="${y0+L*sg+8}" stroke="currentColor" stroke-width="${f==0?6:1.4}" opacity="${f==0?1:.5}"/>`;
   for(let f=1;f<=F;f++)if([1,3,5,7,9,12,15].includes(f))s+=`<text x="${x0+(f-.5)*fw}" y="${H-6}" text-anchor="middle" font-size="13" fill="currentColor" opacity=".7">${f}</text>`;
-  for(let i=0;i<6;i++){const st2=5-i,y=y0+i*sg;s+=`<line x1="${x0}" x2="${W-14}" y1="${y}" y2="${y}" stroke="currentColor" stroke-width="${1+st2*.3}" opacity=".75"/><text x="10" y="${y+5}" font-size="13" font-weight="700" fill="currentColor">${esc(gsl(5-i))}</text>`;
+  for(let i=0;i<NG;i++){const st2=L-i,y=y0+i*sg;s+=`<line x1="${x0}" x2="${W-14}" y1="${y}" y2="${y}" stroke="currentColor" stroke-width="${NG==6?1+st2*.3:1.6}" opacity=".75"/><text x="10" y="${y+5}" font-size="13" font-weight="700" fill="currentColor">${esc(gsl(L-i))}</text>`;
     for(let f=0;f<=F;f++){const pc=(GT[st2]+f)%12,n=mp[pc];if(!n)continue;const x=fx(f),rt=n.d==1&&n.s==0;
       s+=`<g data-gm="${GT[st2]+f}" data-gsf="${st2},${f}"><circle cx="${x}" cy="${y}" r="13" fill="${rt?'var(--red)':'var(--blue)'}" stroke="${GPATH.has(st2+','+f)?'var(--ink)':'none'}" stroke-width="3"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="${(st.gfl||1)==1&&n.name.length>2?10.5:12}" font-weight="700" fill="#fff" pointer-events="none">${esc((st.gfl||1)==1?n.name:n.lb)}</text></g>`}}
   $('gfb').innerHTML=mirror(s+'</svg>',W);save()}
 /* jalur main scale di gitar */
 let GPATH=new Set(),gST=[];
 function gScalePath(oct){const sc=SCI[st.gsc],rp=pcOf(st.l,st.a),N=scNotes(st.l,st.a,sc),ivs=N.map(n=>n.s);
-  const starts=[];for(const str of [0,1])for(let f=0;f<=12;f++)if((GT[str]+f)%12==rp)starts.push({str,f});
+  const O=ORD(),starts=[];for(const str of O.slice(0,2))for(let f=0;f<=12;f++)if((GT[str]+f)%12==rp)starts.push({str,f});
   starts.sort((a,b)=>a.f-b.f);const opt=starts[Math.min(st.gpos||0,starts.length-1)];if(!opt)return[];
   const m0=GT[opt.str]+opt.f,seq=[];for(let o=0;o<oct;o++)ivs.forEach(v=>seq.push(m0+12*o+v));seq.push(m0+12*oct);
   const lo=Math.max(0,opt.f-1),hi=opt.f+4,path=[];let cs=opt.str;
-  for(const m of seq){let pick=null;for(let s2=cs;s2<6;s2++){const f=m-GT[s2];if(f>=lo&&f<=hi&&f>=0&&f<=15){pick={s:s2,f};break}}
-    if(!pick)for(let s2=cs;s2<6;s2++){const f=m-GT[s2];if(f>=0&&f<=15&&f<=hi+2){pick={s:s2,f};break}}
+  for(const m of seq){let pick=null;const rest=O.slice(O.indexOf(cs));for(const s2 of rest){const f=m-GT[s2];if(f>=lo&&f<=hi&&f>=0&&f<=15){pick={s:s2,f};break}}
+    if(!pick)for(const s2 of rest){const f=m-GT[s2];if(f>=0&&f<=15&&f<=hi+2){pick={s:s2,f};break}}
     if(!pick)break;cs=pick.s;path.push({...pick,m})}
   return path}
-function gPosOptions(){const rp=pcOf(st.l,st.a),out=[];for(const str of [0,1])for(let f=0;f<=12;f++)if((GT[str]+f)%12==rp)out.push({str,f});out.sort((a,b)=>a.f-b.f);return out}
+function gPosOptions(){const rp=pcOf(st.l,st.a),out=[];for(const str of ORD().slice(0,2))for(let f=0;f<=12;f++)if((GT[str]+f)%12==rp)out.push({str,f});out.sort((a,b)=>a.f-b.f);return out}
 function playGScale(mode){if(!aud())return;gST.forEach(clearTimeout);gST=[];const oct=mode==3?2:1,path=gScalePath(oct);if(!path.length)return;
   const seq=mode==1?path:[...path,...path.slice(0,-1).reverse()],e=eighth(),t0=ac.currentTime+.05;
   seq.forEach((p,i)=>{const t=t0+i*e;gtone(p.m,t,1.1,.16);gST.push(setTimeout(()=>{const g=document.querySelector(`#gfb [data-gsf="${p.s},${p.f}"] circle`);if(!g)return;const f0=g.dataset.f0||(g.dataset.f0=g.getAttribute('fill'));g.setAttribute('fill','#ffb000');setTimeout(()=>g.setAttribute('fill',f0),Math.max(120,e*900))},(t-ac.currentTime)*1000))})}
@@ -1259,7 +1314,7 @@ function renderG3(){
 /* capo */
 const SHN=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
 function capoRows(){const toks=(st.gprog||'').split(/[\s,|]+/).filter(x=>x&&x!='-').map(parseChord).filter(Boolean);
-  const tk=tunShift()||0;return{toks,rows:Array.from({length:10},(_,c)=>{const sh=toks.map(p=>{const rp=(pcOf(p.l,p.a)-c-tk+120)%12;return{rp,id:p.t.id,open:OPEN.some(([r,i])=>r==rp&&i==p.t.id)}});return{c,sh,easy:sh.filter(x=>x.open).length}})}}
+  const tk=tunShift()||0;return{toks,rows:Array.from({length:10},(_,c)=>{const sh=toks.map(p=>{const rp=(pcOf(p.l,p.a)-c-tk+120)%12;return{rp,id:p.t.id,open:OPENL().some(([r,i])=>r==rp&&i==p.t.id)}});return{c,sh,easy:sh.filter(x=>x.open).length}})}}
 function renderG4(){
   if($('gcin').value!==st.gprog)$('gcin').value=st.gprog;if(tunShift()==null){$('gcap').innerHTML='<p class="note">Saran capo hanya untuk tuning standar atau tuning turun. Ganti tuning di atas ke Standar untuk memakai fitur ini.</p>';$('gcsh').innerHTML='';$('gcnote').textContent='';return}const{toks,rows}=capoRows();
   if(!toks.length){$('gcap').innerHTML='<p class="note">Ketik chord lagunya dulu, misalnya E♭ B♭ Cm A♭.</p>';$('gcsh').innerHTML='';return}
@@ -1269,32 +1324,34 @@ function renderG4(){
   $('gcnote').textContent=`Dengan capo di ${row.c?'fret '+row.c:'tanpa capo'}, jari memainkan bentuk di bawah ini, tapi bunyinya tetap ${toks.map(p=>nm(p.l,p.a)+p.t.s).join(' ')}.`;save()}
 const CN0=[[0,0],[0,1],[1,0],[2,-1],[2,0],[3,0],[3,1],[4,0],[5,-1],[5,0],[6,-1],[6,0]];
 /* pola genjrengan */
-const PAT=[['Dasar 4 ketuk','D.D.D.D.',4,'Satu genjrengan turun tiap ketukan. Untuk pemula.'],['Pop / folk','D.DU.UDU',4,'Pola paling umum untuk lagu pop dan akustik.'],['Ballad','D.D.DUDU',4,'Tenang di awal, ramai di akhir birama.'],['Rock 8 ketuk','DDDDDDDD',4,'Semua turun, rapat dan bertenaga.'],['Reggae / ska','.U.U.U.U',4,'Hanya genjrengan naik di sela ketukan.'],['Waltz 3/4','D.DUDU',3,'Untuk lagu birama 3, misalnya lagu dansa dan hymne.'],['Pop 16 ketuk','D.DUDUDU',4,'Variasi pop yang lebih rapat.'],['Dangdut / koplo sederhana','D..UD.DU',4,'Pola dasar yang mendekati ketukan dangdut.']];
+const PAT=[['Dasar 4 ketuk','D.D.D.D.',4,'Satu genjrengan turun tiap ketukan. Untuk pemula.'],['Pop / folk','D.DU.UDU',4,'Pola paling umum untuk lagu pop dan akustik.'],['Ballad','D.D.DUDU',4,'Tenang di awal, ramai di akhir birama.'],['Rock 8 ketuk','DDDDDDDD',4,'Semua turun, rapat dan bertenaga.'],['Reggae / ska (naik)','.U.U.U.U',4,'Hanya genjrengan naik di sela ketukan (offbeat).'],['Reggae / ska (turun)','.D.D.D.D',4,'Sama-sama di sela ketukan, tapi digenjreng turun. Lebih tebal, banyak dipakai di ska.'],['Waltz 3/4','D.DUDU',3,'Untuk lagu birama 3, misalnya lagu dansa dan hymne.'],['Pop 16 ketuk','D.DUDUDU',4,'Variasi pop yang lebih rapat.'],['Dangdut / koplo sederhana','D..UD.DU',4,'Pola dasar yang mendekati ketukan dangdut.'],['City pop','D.DU.U.U',4,'Banyak genjrengan naik yang jatuh sebelum ketukan (sinkop). Mainkan ringan dan pendek, khas city pop 80-an.'],['Keroncong (pendekatan)','D.UDUDU.',4,'Meniru pola cak-cuk keroncong: genjrengan pendek dan cepat bergantian. Petik ringan, jangan ditahan.'],['Pop jazz / bossa','D..D..D.',4,'Pola 3-3-2 khas bossa nova dan pop jazz. Cocok untuk chord maj7, m7 dan 9.'],['R&B','D..U.UDU',4,'Santai dan menggantung di awal, lalu mengisi di akhir birama. Cocok untuk lagu R&B pelan.'],['Country','D.DUD.DU',4,'Ketukan "boom-chicka": genjreng kuat di ketukan 1 dan 3, isian di antaranya.']];
+const UPAT=[PAT[0],['Island strum','D.DU.UDU',4,'Pola ukulele paling terkenal (D, DU, UDU). Cocok untuk hampir semua lagu pop dan lagu santai.'],['Ukulele 8 ketuk','DUDUDUDU',4,'Turun-naik rata di setiap setengah ketukan. Ringan dan ceria.'],...PAT.slice(2)];
+const PATL=()=>UKE()?UPAT:PAT;
 let gTim=[];
 function renderG5(){const c=gChord(),v=gVs()[st.gv]||gVs()[0];
   $('gstc').innerHTML=['C','G','Am','F','D','Em','E','A','Dm','G7','E7','Bm'].map(x=>{const p=parseChord(x);return`<button data-gsq="${x}" aria-pressed="${p&&pcOf(p.l,p.a)==c.rp&&p.t.id==st.gty}">${x}</button>`}).join('');
   $('gsdg').innerHTML=v?gDiag(v,c,false):'';$('gscn').textContent=c.sym;
   renderPick();
-  $('gpat').innerHTML=PAT.map((p,i)=>{const cnt=p[2]==3?['1','&','2','&','3','&']:['1','&','2','&','3','&','4','&'];return`<div class="vcard"><div class="vhead"><b class="vn">${esc(p[0])}</b><button data-gp="${i}">▶ Mainkan</button></div><p class="note" style="margin:2px 0 8px">${esc(p[3])}</p><div class="slots" data-gps="${i}">${[...p[1]].map((ch,k)=>`<span class="slot ${ch=='.'?'rest':''}"><b>${ch=='D'?'↓':ch=='U'?'↑':'·'}</b><small>${cnt[k]}</small></span>`).join('')}</div></div>`}).join('')}
-function playPat(i){if(!aud())return;gTim.forEach(clearTimeout);gTim=[];const p=PAT[i],c=gChord(),v=gVs()[st.gv]||gVs()[0];if(!v)return;const e=eighth(),t0=ac.currentTime+.05,el=document.querySelector(`[data-gps="${i}"]`);
+  $('gpat').innerHTML=PATL().map((p,i)=>{const cnt=p[2]==3?['1','&','2','&','3','&']:['1','&','2','&','3','&','4','&'];return`<div class="vcard"><div class="vhead"><b class="vn">${esc(p[0])}</b><button data-gp="${i}">▶ Mainkan</button></div><p class="note" style="margin:2px 0 8px">${esc(p[3])}</p><div class="slots" data-gps="${i}">${[...p[1]].map((ch,k)=>`<span class="slot ${ch=='.'?'rest':''}"><b>${ch=='D'?'↓':ch=='U'?'↑':'·'}</b><small>${cnt[k]}</small></span>`).join('')}</div></div>`}).join('')}
+function playPat(i){if(!aud())return;gTim.forEach(clearTimeout);gTim=[];const p=PATL()[i],c=gChord(),v=gVs()[st.gv]||gVs()[0];if(!v)return;const e=eighth(),t0=ac.currentTime+.05,el=document.querySelector(`[data-gps="${i}"]`);
   for(let bar=0;bar<2;bar++)[...p[1]].forEach((ch,k)=>{const t=t0+(bar*p[1].length+k)*e;if(ch!='.')gStrum(v,t,ch,ch=='D'&&k==0?.15:.11);gTim.push(setTimeout(()=>{el.querySelectorAll('.slot').forEach((s,j)=>s.classList.toggle('on',j==k))},(t-ac.currentTime)*1000))});
   gTim.push(setTimeout(()=>el.querySelectorAll('.slot').forEach(s=>s.classList.remove('on')),(t0-ac.currentTime+2*p[1].length*e)*1000))}
 /* gitar interaktif */
 function gFrName(i,f){return nameOfPc((GT[i]+f)%12)}
-function gDetect(){const fr=st.gfr,snd=[0,1,2,3,4,5].filter(i=>fr[i]>=0);if(snd.length<2)return{snd,ex:[],sup:[]};
-  const pcs=new Set(snd.map(i=>(GT[i]+fr[i])%12)),bass=(GT[snd[0]]+fr[snd[0]])%12;let ex=pcs.size>=2?ident(pcs,bass):[],sup=[];
+function gDetect(){const fr=FR(),snd=IX().filter(i=>fr[i]>=0);if(snd.length<2)return{snd,ex:[],sup:[]};
+  const lo=snd.reduce((a,i)=>GT[i]+fr[i]<GT[a]+fr[a]?i:a,snd[0]),pcs=new Set(snd.map(i=>(GT[i]+fr[i])%12)),bass=(GT[lo]+fr[lo])%12;let ex=pcs.size>=2?ident(pcs,bass):[],sup=[];
   if(pcs.size>=2){for(const t of T){if(t.one)continue;for(let rp=0;rp<12;rp++){const cs=new Set(t.t.map(x=>(rp+x[1])%12));if(cs.size>pcs.size&&cs.size<=pcs.size+1&&[...pcs].every(p=>cs.has(p)))sup.push({t,rp})}}sup.sort((a,b)=>(b.rp==bass)-(a.rp==bass)).splice(8)}
   return{snd,ex,sup,bass}}
 function renderG6(){
-  const fr=st.gfr,F=15,W=980,H=262,x0=86,fw=(W-x0-14)/F,y0=30,sg=(H-y0-38)/5,fx=f=>f==0?x0-26:x0+(f-.5)*fw;
+  const fr=FR(),N=NS(),L=N-1,F=15,W=980,H=N==6?262:200,x0=86,fw=(W-x0-14)/F,y0=30,sg=(H-y0-38)/L,fx=f=>f==0?x0-26:x0+(f-.5)*fw;
   const d=gDetect(),root=d.ex[0]?d.ex[0].rp:null;
-  let s=`<svg viewBox="0 0 ${W} ${H}" class="fb" role="img" aria-label="Leher gitar interaktif"><rect x="${x0}" y="${y0-10}" width="${W-x0-14}" height="${5*sg+20}" fill="var(--chip)" rx="4"/>`;
-  [3,5,7,9,15].forEach(f=>s+=`<circle cx="${x0+(f-.5)*fw}" cy="${y0+2.5*sg}" r="6" fill="var(--line)"/>`);s+=`<circle cx="${x0+11.5*fw}" cy="${y0+1.5*sg}" r="6" fill="var(--line)"/><circle cx="${x0+11.5*fw}" cy="${y0+3.5*sg}" r="6" fill="var(--line)"/>`;
-  for(let f=0;f<=F;f++)s+=`<line x1="${x0+f*fw}" x2="${x0+f*fw}" y1="${y0-10}" y2="${y0+5*sg+10}" stroke="currentColor" stroke-width="${f==0?6:1.4}" opacity="${f==0?1:.5}"/>`;
+  let s=`<svg viewBox="0 0 ${W} ${H}" class="fb" role="img" aria-label="Leher ${UKE()?'ukulele':'gitar'} interaktif"><rect x="${x0}" y="${y0-10}" width="${W-x0-14}" height="${L*sg+20}" fill="var(--chip)" rx="4"/>`;
+  [3,5,7,9,15].forEach(f=>s+=`<circle cx="${x0+(f-.5)*fw}" cy="${y0+L/2*sg}" r="6" fill="var(--line)"/>`);s+=`<circle cx="${x0+11.5*fw}" cy="${y0+(L/2-1)*sg}" r="6" fill="var(--line)"/><circle cx="${x0+11.5*fw}" cy="${y0+(L/2+1)*sg}" r="6" fill="var(--line)"/>`;
+  for(let f=0;f<=F;f++)s+=`<line x1="${x0+f*fw}" x2="${x0+f*fw}" y1="${y0-10}" y2="${y0+L*sg+10}" stroke="currentColor" stroke-width="${f==0?6:1.4}" opacity="${f==0?1:.5}"/>`;
   for(let f=1;f<=F;f++)if([1,3,5,7,9,12,15].includes(f))s+=`<text x="${x0+(f-.5)*fw}" y="${H-8}" text-anchor="middle" font-size="13" fill="currentColor" opacity=".7">${f}</text>`;
-  for(let r=0;r<6;r++){const i=5-r,y=y0+r*sg;
-    s+=`<line x1="${x0}" x2="${W-14}" y1="${y}" y2="${y}" stroke="currentColor" stroke-width="${1+i*.35}" opacity=".8"/>`;
-    s+=`<text x="10" y="${y+5}" font-size="13" font-weight="700" fill="currentColor">${esc(gsl(5-r))}</text>`;
+  for(let r=0;r<N;r++){const i=L-r,y=y0+r*sg;
+    s+=`<line x1="${x0}" x2="${W-14}" y1="${y}" y2="${y}" stroke="currentColor" stroke-width="${N==6?1+i*.35:1.7}" opacity=".8"/>`;
+    s+=`<text x="10" y="${y+5}" font-size="13" font-weight="700" fill="currentColor">${esc(gsl(L-r))}</text>`;
     for(let f=0;f<=F;f++)s+=`<rect data-gs="${i}" data-gf="${f}" x="${f==0?x0-46:x0+(f-1)*fw}" y="${y-sg/2}" width="${f==0?44:fw}" height="${sg}" fill="transparent" style="cursor:pointer"/>`;
     const v=fr[i],x=fx(Math.max(0,v));
     if(v<0)s+=`<text x="${fx(0)}" y="${y+6}" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor" opacity=".55" pointer-events="none">×</text>`;
@@ -1305,60 +1362,63 @@ function renderG6(){
   $('gitx').textContent=`Tab ${fr.map(f=>f<0?'x':f).join(' ')} · nada ${d.snd.map(i=>gFrName(i,fr[i])).join(' – ')||'–'}${d.ex[0]?' · '+d.ex[0].t.n:''}`;
   $('gialt').innerHTML=(d.ex.length>1?`<span class="note">Bisa juga dibaca:</span>${d.ex.slice(1,5).map(x=>`<span class="pc">${esc(lab(x))}</span>`).join('')}`:'')+(!d.ex.length&&d.sup.length?`<span class="note">Hampir jadi:</span>${d.sup.slice(0,6).map(x=>`<span class="pc">${esc(lab(x))}</span>`).join('')}`:'');
   $('giopen').hidden=!d.ex[0];
-  $('gipl').innerHTML=[5,4,3,2,1,0].map(i=>`<button data-gip="${i}"${fr[i]<0?' disabled':''}>${esc(gsl(i))}${fr[i]>=0?`<small style="margin-left:4px;opacity:.7">${esc(gFrName(i,fr[i]))}</small>`:''}</button>`).join('');
+  $('gipl').innerHTML=IX().reverse().map(i=>`<button data-gip="${i}"${fr[i]<0?' disabled':''}>${esc(gsl(i))}${fr[i]>=0?`<small style="margin-left:4px;opacity:.7">${esc(gFrName(i,fr[i]))}</small>`:''}</button>`).join('');
   save()}
-function gHit(i,f){const fr=st.gfr;if(f==0)fr[i]=fr[i]==0?-1:0;else fr[i]=fr[i]==f?0:f;renderG6();if(fr[i]>=0&&aud())gtone(GT[i]+fr[i],ac.currentTime+.01,1.6,.16)}
-function gStrumCur(dir){if(!aud())return;gStrum({fr:st.gfr},ac.currentTime+.03,dir)}
+function gHit(i,f){const fr=FR();if(f==0)fr[i]=fr[i]==0?-1:0;else fr[i]=fr[i]==f?0:f;renderG6();if(fr[i]>=0&&aud())gtone(GT[i]+fr[i],ac.currentTime+.01,1.6,.16)}
+function gStrumCur(dir){if(!aud())return;gStrum({fr:FR()},ac.currentTime+.03,dir)}
 /* pola petikan */
+const UPICK=[['Arpeggio naik turun','1 0 2 3 2 0 2 0',4,'Jempol di senar C, lalu senar G, E dan A bergantian. Pola petikan dasar ukulele.'],['Pinch (jempol + senar A)','1+3 0 2 0 1+3 0 2 0',4,'Jempol dan jari manis memetik bersamaan di awal ketukan.'],['Travis ukulele','0 2 1 3 0 2 1 3',4,'Jempol bergantian di senar G dan C, jari lain memetik senar E dan A.'],['Ballad','1 2 3 2 0 2 3 2',4,'Lembut, cocok untuk lagu pelan.'],['Waltz 3/4','1 0+2+3 0+2+3',3,'Satu petikan jempol lalu dua kali petikan tiga senar sekaligus.'],['Arpeggio berurutan','0 1 2 3 0 1 2 3',4,'Semua senar berurutan dari G ke A. Karena senar G ukulele bernada tinggi, bunyinya seperti harpa.']];
+const PICKL=()=>UKE()?UPICK:PICK;
 const PICK=[['Arpeggio naik turun','B 3 4 5 4 3 4 3',4,'Bass, lalu senar G, B, e naik dan turun lagi. Pola petikan paling dasar.'],['Travis (bass bergantian)','B 4 b 5 B 4 b 5',4,'Jempol bergantian di dua senar bass, jari lain memetik senar atas. Khas folk dan country.'],['Ballad','B 3 4 3 5 3 4 3',4,'Lembut, cocok untuk lagu pelan.'],['Pinch (bass + senar e bersamaan)','B+5 3 4 3 b+5 3 4 3',4,'Jempol dan jari manis memetik bersamaan di awal ketukan.'],['Waltz 3/4','B 3+4+5 3+4+5',3,'Bass lalu dua kali petikan tiga senar sekaligus.'],['Arpeggio cepat 16','B 3 4 5 B 3 4 5',4,'Arpeggio rapat, naik terus.']];
-function pickStrings(v,tok){const snd=[0,1,2,3,4,5].filter(i=>v.fr[i]>=0),B=snd[0],b=snd[1]??B;return tok.split('+').map(x=>x=='B'?B:x=='b'?b:Math.max(+x,B)).filter(i=>v.fr[i]>=0)}
+function pickStrings(v,tok){const snd=IX().filter(i=>v.fr[i]>=0),B=snd[0],b=snd[1]??B;return tok.split('+').map(x=>x=='B'?B:x=='b'?b:Math.max(+x,B)).filter(i=>v.fr[i]>=0)}
 let gPT=[];
-function playPick(i){if(!aud())return;gPT.forEach(clearTimeout);gPT=[];const p=PICK[i],c=gChord(),v=gVs()[st.gv]||gVs()[0];if(!v)return;const tk=p[1].split(' '),e=p[2]==3?beatDur():eighth(),t0=ac.currentTime+.05,el=document.querySelector(`[data-gks="${i}"]`);
+function playPick(i){if(!aud())return;gPT.forEach(clearTimeout);gPT=[];const p=PICKL()[i],c=gChord(),v=gVs()[st.gv]||gVs()[0];if(!v)return;const tk=p[1].split(' '),e=p[2]==3?beatDur():eighth(),t0=ac.currentTime+.05,el=document.querySelector(`[data-gks="${i}"]`);
   for(let bar=0;bar<2;bar++)tk.forEach((tok,k)=>{const t=t0+(bar*tk.length+k)*e;pickStrings(v,tok).forEach(s2=>gtone(GT[s2]+v.fr[s2],t,1.4,.15));gPT.push(setTimeout(()=>el.querySelectorAll('.pcol').forEach((s2,j)=>s2.classList.toggle('on',j==k)),(t-ac.currentTime)*1000))});
   gPT.push(setTimeout(()=>el.querySelectorAll('.pcol').forEach(s2=>s2.classList.remove('on')),(t0-ac.currentTime+2*tk.length*e)*1000))}
 function renderPick(){const c=gChord(),v=gVs()[st.gv]||gVs()[0];
-  $('gpick').innerHTML=PICK.map((p,i)=>{const tk=p[1].split(' ');return`<div class="vcard"><div class="vhead"><b class="vn">${esc(p[0])}</b><button data-gk2="${i}">▶ Mainkan</button></div><p class="note" style="margin:2px 0 8px">${esc(p[3])}</p>
-    <div class="ptab" data-gks="${i}"><div class="plab">${[5,4,3,2,1,0].map(x=>`<span>${esc(gsl(x))}</span>`).join('')}</div>${tk.map(tok=>{const ss=v?pickStrings(v,tok):[];return`<div class="pcol">${[5,4,3,2,1,0].map(r=>`<span>${ss.includes(r)?`<i>${v.fr[r]}</i>`:''}</span>`).join('')}</div>`}).join('')}</div></div>`}).join('')}
+  $('gpick').innerHTML=PICKL().map((p,i)=>{const tk=p[1].split(' ');return`<div class="vcard"><div class="vhead"><b class="vn">${esc(p[0])}</b><button data-gk2="${i}">▶ Mainkan</button></div><p class="note" style="margin:2px 0 8px">${esc(p[3])}</p>
+    <div class="ptab" data-gks="${i}"><div class="plab">${IX().reverse().map(x=>`<span>${esc(gsl(x))}</span>`).join('')}</div>${tk.map(tok=>{const ss=v?pickStrings(v,tok):[];return`<div class="pcol">${IX().reverse().map(r=>`<span>${ss.includes(r)?`<i>${v.fr[r]}</i>`:''}</span>`).join('')}</div>`}).join('')}</div></div>`}).join('')}
 
 /* progresi gitar */
 let GPG=[],gpSel=0,gpT=[],gpGain=null,gpOn=false;
-function gpParse(){const toks=(st.gprog2||'').split(/[\s,|]+/).filter(x=>x&&x!='-'),bad=[],out=[];
-  toks.forEach(tok=>{const p=parseChord(tok);if(!p){bad.push(tok);return}const c=chord(p.l,p.a,p.t.id);let bass=c.rp,sym=c.sym;if(p.bl!=null){bass=pcOf(p.bl,p.ba);if(bass!=c.rp){const bt=c.tones.find(t=>t.pc==bass);sym+='/'+(bt?bt.name:nm(p.bl,p.ba))}}
+function gpParse(){const sc=songChords(st.gprog2),bad=sc.bad,out=[];
+  sc.list.forEach(({p})=>{const c=chord(p.l,p.a,p.t.id);let bass=c.rp,sym=c.sym;if(p.bl!=null){bass=pcOf(p.bl,p.ba);if(bass!=c.rp){const bt=c.tones.find(t=>t.pc==bass);sym+='/'+(bt?bt.name:nm(p.bl,p.ba))}}
     const vs=gVoicings(c.rp,p.t.id,bass);out.push({p,c,sym,v:vs[0]||gVoicings(c.rp,p.t.id)[0]||null})});return{out,bad}}
-const GPAT=()=>[...PAT.map((x,i)=>({k:'s'+i,n:'Genjreng: '+x[0],ts:x[2]})),...PICK.map((x,i)=>({k:'p'+i,n:'Petik: '+x[0],ts:x[2]}))];
+const GPAT=()=>[...PATL().map((x,i)=>({k:'s'+i,n:'Genjreng: '+x[0],ts:x[2]})),...PICKL().map((x,i)=>({k:'p'+i,n:'Petik: '+x[0],ts:x[2]}))];
 function renderG7(){
-  if($('gpin').value!==st.gprog2)$('gpin').value=st.gprog2;const{out,bad}=gpParse();GPG=out;if(gpSel>=GPG.length)gpSel=0;
+  if($('gpin').value!==st.gprog2){$('gpin').value=st.gprog2;taRows($('gpin'),st.gprog2)}const{out,bad}=gpParse();GPG=out;if(gpSel>=GPG.length)gpSel=0;const song=isSong(st.gprog2);
+  $('gpsheet').innerHTML=song?songSheet(st.gprog2,'data-gpi'):'';$('gpchh').textContent=song?'Chord di lagu ini':'Semua chord di progresi';$('gptv').textContent=st.gptn?`Transpose ${st.gptn>0?'+':''}${st.gptn} dari aslinya`:'';$('gprs').hidden=!st.gptn;
   $('gpe').hidden=!bad.length;$('gpe').textContent=bad.length?`Tidak dikenali: ${bad.join(', ')}. Contoh: C, F#m, Bbmaj7, G/B.`:'';
   $('gppat').innerHTML=GPAT().map(o=>`<option value="${o.k}"${o.k==st.gpp?' selected':''}>${esc(o.n)}</option>`).join('');
   $('gploop').setAttribute('aria-pressed',!!st.gploop);
   $('gpgen').innerHTML=GEN.map((g,i)=>`<button data-gpg="${i}">${esc(g[0])}</button>`).join('');
-  $('gpch').innerHTML=GPG.map((x,i)=>`<button class="card gcard${i==gpSel?' cur':''}" data-gpi="${i}" aria-pressed="${i==gpSel}"><b>${i+1}. ${esc(x.sym)}</b>${x.v?gDiag(x.v,x.c,false):'<p class="note">Bentuk tidak ditemukan</p>'}</button>`).join('');
+  const seen=new Set();$('gpch').innerHTML=GPG.map((x,i)=>{if(song){if(seen.has(x.sym))return'';seen.add(x.sym)}return`<button class="card gcard${i==gpSel?' cur':''}" data-gpi="${i}" data-sym="${esc(x.sym)}" aria-pressed="${i==gpSel}"><b>${song?'':i+1+'. '}${esc(x.sym)}</b>${x.v?gDiag(x.v,x.c,false):'<p class="note">Bentuk tidak ditemukan</p>'}</button>`}).join('');
   gpShow(gpSel);save()}
 function gpShow(i){const x=GPG[i],n=GPG[(i+1)%GPG.length];$('gpnm').textContent=x?x.sym:'–';$('gpcur').innerHTML=x&&x.v?gDiag(x.v,x.c,true):'';$('gpnx').innerHTML=n&&GPG.length>1?`<p class="tn" style="margin:0">Berikutnya: <b>${esc(n.sym)}</b></p>${n.v?gDiag(n.v,n.c,false):''}`:'';
-  document.querySelectorAll('#gpch .gcard').forEach((el,j)=>el.setAttribute('aria-pressed',j==i))}
+  document.querySelectorAll('#gpch .gcard').forEach(el=>el.setAttribute('aria-pressed',!!x&&el.dataset.sym==x.sym));document.querySelectorAll('#gpsheet .sc').forEach(el=>el.classList.toggle('on',+el.dataset.gpi==i))}
 function gpStop(){gpOn=false;gpT.forEach(clearTimeout);gpT=[];if(gpGain){try{gpGain.disconnect()}catch(e){}gpGain=null}$('gpp').textContent='▶ Putar'}
 function gpPlay(){if(!GPG.length||!aud())return;gpStop();gpOn=true;$('gpp').textContent='▶ Diputar…';gpGain=ac.createGain();gpGain.connect(outNode());
-  const k=st.gpp||'s1',isP=k[0]=='p',P=isP?PICK[+k.slice(1)]:PAT[+k.slice(1)],slots=isP?P[1].split(' '):[...P[1]],e=P[2]==3&&isP?beatDur():eighth();
+  const k=st.gpp||'s1',isP=k[0]=='p',P=(isP?PICKL()[+k.slice(1)]:PATL()[+k.slice(1)])||PATL()[1],slots=isP?P[1].split(' '):[...P[1]],e=P[2]==3&&isP?beatDur():eighth();
   const run=()=>{const t0=ac.currentTime+.08,bar=slots.length*e;
     GPG.forEach((x,i)=>{const tb=t0+i*bar;if(x.v)slots.forEach((sl,j)=>{const t=tb+j*e;if(isP)pickStrings(x.v,sl).forEach(s2=>gtone(GT[s2]+x.v.fr[s2],t,1.4,.15,gpGain));else if(sl!='.')gStrum(x.v,t,sl,sl=='D'&&j==0?.15:.11,gpGain)});
       gpT.push(setTimeout(()=>{if(gpOn){gpSel=i;gpShow(i)}},(tb-ac.currentTime)*1000))});
     gpT.push(setTimeout(()=>{if(!gpOn)return;if(st.gploop)run();else gpStop()},(t0-ac.currentTime+GPG.length*bar)*1000))};run()}
-function gpTranspose(n){const toks=st.gprog2.split(/(\s+)/);st.gprog2=toks.map(tok=>{if(!tok||/^\s+$/.test(tok))return tok;const p=parseChord(tok);if(!p)return tok;const[l,a]=names()[(pcOf(p.l,p.a)+n+120)%12];let o=nm(l,a)+p.suf.replace(/#/g,'♯');if(p.bl!=null){const[bl,ba]=names()[(pcOf(p.bl,p.ba)+n+120)%12];o+='/'+nm(bl,ba)}return o}).join('');renderG7()}
+function gpTranspose(n){st.gptn=(((st.gptn||0)+n)%12+18)%12-6;st.gprog2=songMap(st.gprog2,p=>trName(p,n,names()));renderG7()}
 /* latihan gitar */
 let GQ=null;
 function gqNew(){const pool=QPOOL[st.gql||1];
-  if((st.gqm||1)==2){const s2=rnd(6),f=rnd(13),pc=(GT[s2]+f)%12,o=new Set([pc]);while(o.size<4)o.add(rnd(12));GQ={k:2,s:s2,f,ans:nameOfPc(pc),opts:shuf([...o].map(nameOfPc))}}
+  if((st.gqm||1)==2){const s2=rnd(NS()),f=rnd(13),pc=(GT[s2]+f)%12,o=new Set([pc]);while(o.size<4)o.add(rnd(12));GQ={k:2,s:s2,f,ans:nameOfPc(pc),opts:shuf([...o].map(nameOfPc))}}
   else{let id,pc,c,v,g=0;do{id=pool[rnd(pool.length)];pc=rnd(12);const[l,a]=names()[pc];c=chord(l,a,id);const vs=gVoicings(pc,id);v=vs[rnd(Math.min(3,vs.length))]}while(!v&&g++<30);
     if((st.gqm||1)==1){const cand=new Set([c.sym]);let q=0;while(cand.size<4&&q++<50){const r=rnd(2)?pool[rnd(pool.length)]:id,p2=rnd(2)?pc:rnd(12),[l2,a2]=names()[p2];cand.add(nm(l2,a2)+TY[r].s)}GQ={k:1,c,v,ans:c.sym,opts:shuf([...cand])}}
     else{const o=shuf([id,...shuf(pool.filter(x=>x!=id)).slice(0,3)]);GQ={k:3,c,v,ans:TY[id].n,opts:o.map(x=>TY[x].n)}}}
   GQ.done=false;renderG8();gqPlay()}
-function gqPlay(){if(!GQ||!aud())return;const t=ac.currentTime+.05;if(GQ.k==2)gtone(GT[GQ.s]+GQ.f,t,1.4,.18);else{gStrum(GQ.v,t,'D');if(GQ.k==3){[0,1,2,3,4,5].filter(i=>GQ.v.fr[i]>=0).forEach((i,j)=>gtone(GT[i]+GQ.v.fr[i],t+1.4+j*.25,1.2,.14))}}}
-function gqBoard(s2,f,lab){const F=12,W=760,H=200,x0=60,fw=(W-x0-14)/F,y0=24,sg=(H-y0-32)/5,fx=q=>q==0?x0-22:x0+(q-.5)*fw;
-  let o=`<svg viewBox="0 0 ${W} ${H}" class="fb" style="min-width:600px"><rect x="${x0}" y="${y0-8}" width="${W-x0-14}" height="${5*sg+16}" fill="var(--chip)" rx="4"/>`;
-  [3,5,7,9].forEach(q=>o+=`<circle cx="${x0+(q-.5)*fw}" cy="${y0+2.5*sg}" r="5" fill="var(--line)"/>`);o+=`<circle cx="${x0+11.5*fw}" cy="${y0+1.5*sg}" r="5" fill="var(--line)"/><circle cx="${x0+11.5*fw}" cy="${y0+3.5*sg}" r="5" fill="var(--line)"/>`;
-  for(let q=0;q<=F;q++)o+=`<line x1="${x0+q*fw}" x2="${x0+q*fw}" y1="${y0-8}" y2="${y0+5*sg+8}" stroke="currentColor" stroke-width="${q==0?6:1.3}" opacity="${q==0?1:.5}"/>`;
+function gqPlay(){if(!GQ||!aud())return;const t=ac.currentTime+.05;if(GQ.k==2)gtone(GT[GQ.s]+GQ.f,t,1.4,.18);else{gStrum(GQ.v,t,'D');if(GQ.k==3){IX().filter(i=>GQ.v.fr[i]>=0).forEach((i,j)=>gtone(GT[i]+GQ.v.fr[i],t+1.4+j*.25,1.2,.14))}}}
+function gqBoard(s2,f,lab){const N=NS(),L=N-1,F=12,W=760,H=N==6?200:160,x0=60,fw=(W-x0-14)/F,y0=24,sg=(H-y0-32)/L,fx=q=>q==0?x0-22:x0+(q-.5)*fw;
+  let o=`<svg viewBox="0 0 ${W} ${H}" class="fb" style="min-width:600px"><rect x="${x0}" y="${y0-8}" width="${W-x0-14}" height="${L*sg+16}" fill="var(--chip)" rx="4"/>`;
+  [3,5,7,9].forEach(q=>o+=`<circle cx="${x0+(q-.5)*fw}" cy="${y0+L/2*sg}" r="5" fill="var(--line)"/>`);o+=`<circle cx="${x0+11.5*fw}" cy="${y0+(L/2-1)*sg}" r="5" fill="var(--line)"/><circle cx="${x0+11.5*fw}" cy="${y0+(L/2+1)*sg}" r="5" fill="var(--line)"/>`;
+  for(let q=0;q<=F;q++)o+=`<line x1="${x0+q*fw}" x2="${x0+q*fw}" y1="${y0-8}" y2="${y0+L*sg+8}" stroke="currentColor" stroke-width="${q==0?6:1.3}" opacity="${q==0?1:.5}"/>`;
   for(let q=1;q<=F;q++)if([1,3,5,7,9,12].includes(q))o+=`<text x="${x0+(q-.5)*fw}" y="${H-6}" text-anchor="middle" font-size="13" fill="currentColor" opacity=".7">${q}</text>`;
-  for(let r=0;r<6;r++){const i=5-r,y=y0+r*sg;o+=`<line x1="${x0}" x2="${W-14}" y1="${y}" y2="${y}" stroke="currentColor" stroke-width="${1+i*.3}" opacity=".75"/><text x="10" y="${y+5}" font-size="13" font-weight="700" fill="currentColor">${esc(gsl(i))}</text>`;
+  for(let r=0;r<N;r++){const i=L-r,y=y0+r*sg;o+=`<line x1="${x0}" x2="${W-14}" y1="${y}" y2="${y}" stroke="currentColor" stroke-width="${N==6?1+i*.3:1.6}" opacity=".75"/><text x="10" y="${y+5}" font-size="13" font-weight="700" fill="currentColor">${esc(gsl(i))}</text>`;
     if(i==s2)o+=`<circle cx="${fx(f)}" cy="${y}" r="14" fill="var(--red)"/><text x="${fx(f)}" y="${y+5}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${esc(lab)}</text>`}
   return mirror(o+'</svg>',W)}
 function renderG8(){
@@ -1469,14 +1529,14 @@ function playBG(i){if(!aud())return;bGT.forEach(clearTimeout);bGT=[];const p=BPA
 /* progresi bass */
 const BPP=()=>[...BPAT.map((x,i)=>({k:'g'+i,n:x[0]})),{k:'w',n:'Walking bass (4 ketuk, kromatik)'}];
 let BPG=[],bpSel=0,bpT=[],bpGain=null,bpOn=false;
-function bpParse(){const toks=(st.baprog||'').split(/[\s,|]+/).filter(x=>x&&x!='-'),bad=[],out=[];
+function bpParse(){const sc=songChords(st.baprog),toks=sc.list.map(x=>x.tok),bad=sc.bad.slice(),out=[];
   toks.forEach(tok=>{const p=parseChord(tok);if(!p){bad.push(tok);return}const c=chord(p.l,p.a,p.t.id);let bass=c.rp,sym=c.sym;if(p.bl!=null){bass=pcOf(p.bl,p.ba);if(bass!=c.rp)sym+='/'+nm(p.bl,p.ba)}out.push({p,c,bass,sym})});return{out,bad}}
 function bpLine(i){const x=BPG[i];if(!x)return[];const nx=BPG[(i+1)%BPG.length],an=bAnchor(x.bass),k=st.bapp||'g3',ar=bAnchor(x.c.rp),rm=BT[ar.s]+ar.f;
   if(k=='w'){const na=bAnchor(nx.bass),tg=BT[na.s]+na.f,n1=bPlace(an,0),n2=bNear(an,rm+bDeg(x.c,'3')),n3=bNear(an,rm+bDeg(x.c,'5'));let ap=tg-1;if(ap%12==(BT[an.s]+an.f)%12)ap=tg+1;const n4=bNear(an,ap);
     return[[0,n1],[2,n2],[4,n3],[6,n4]].filter(q=>q[1]).map(([t,p])=>({t,p,d:2}))}
   const pat=(BPAT[+k.slice(1)]||BPAT[3])[1];
   return[...pat].map((ch,t)=>{if(ch=='.')return null;const p=ch=='1'||ch=='8'?bPlace(an,ch=='8'?12:0):bNear(an,rm+bDeg(x.c,ch));return p?{t,p,d:1}:null}).filter(Boolean)}
-function renderB4(){if($('bpin').value!==st.baprog)$('bpin').value=st.baprog;const{out,bad}=bpParse();BPG=out;if(bpSel>=BPG.length)bpSel=0;
+function renderB4(){if($('bpin').value!==st.baprog){$('bpin').value=st.baprog;taRows($('bpin'),st.baprog)}const{out,bad}=bpParse();BPG=out;if(bpSel>=BPG.length)bpSel=0;const song=isSong(st.baprog);$('bpch').hidden=song;$('bpsheet').innerHTML=song?songSheet(st.baprog,'data-bpi'):'';$('bptv').textContent=st.bptn?`Transpose ${st.bptn>0?'+':''}${st.bptn} dari aslinya`:'';$('bprs').hidden=!st.bptn;
   $('bpe').hidden=!bad.length;$('bpe').textContent=bad.length?`Tidak dikenali: ${bad.join(', ')}. Contoh: C, F#m, Bbmaj7, G/B.`:'';
   $('bppat').innerHTML=BPP().map(o=>`<option value="${o.k}"${o.k==(st.bapp||'g3')?' selected':''}>${esc(o.n)}</option>`).join('');
   $('bploop').setAttribute('aria-pressed',!!st.baloop);$('bpchd').setAttribute('aria-pressed',!!st.bachd);
@@ -1495,7 +1555,7 @@ function bpPlay(){if(!BPG.length||!aud())return;bpStop();bpOn=true;$('bpp').text
       bpLine(i).forEach(q=>{const t=tb+q.t*e;btone(q.p.m,t,.2,bpGain,q.d*e*.95);bpT.push(setTimeout(()=>{if(bpOn)bFlash($('bpfb'),q.p.s,q.p.f,Math.max(120,e*800))},(t-ac.currentTime)*1000+15))});
       if(st.bachd){const v=gVoicings(x.c.rp,x.p.t.id)[0];if(v){gStrum(v,tb,'D',.07,bpGain);gStrum(v,tb+4*e,'D',.05,bpGain)}}});
     bpT.push(setTimeout(()=>{if(!bpOn)return;if(st.baloop)run();else bpStop()},(t0-ac.currentTime+BPG.length*bar)*1000))};run()}
-function bpTranspose(n){st.baprog=st.baprog.split(/(\s+)/).map(tok=>{if(!tok||/^\s+$/.test(tok))return tok;const p=parseChord(tok);if(!p)return tok;const[l,a]=names()[(pcOf(p.l,p.a)+n+120)%12];let o=nm(l,a)+p.suf.replace(/#/g,'♯');if(p.bl!=null){const[bl,ba]=names()[(pcOf(p.bl,p.ba)+n+120)%12];o+='/'+nm(bl,ba)}return o}).join('');renderB4()}
+function bpTranspose(n){st.bptn=(((st.bptn||0)+n)%12+18)%12-6;st.baprog=songMap(st.baprog,p=>trName(p,n,names()));renderB4()}
 /* latihan bass */
 let BQ=null;
 function bqTotal(){const FM=st.baqf||5,o=[];for(let s2=0;s2<BT.length;s2++)for(let f=0;f<=FM;f++)if((BT[s2]+f)%12==BQ.pc)o.push(s2+','+f);return o}
@@ -1525,18 +1585,21 @@ setBTun();
 /* link langsung */
 const PTS={1:'chord',2:'family',3:'scale',4:'interval',5:'progresi',6:'pencari',7:'latihan',8:'keyboard'},GTS={1:'chord',2:'scale',3:'family',4:'capo',5:'pola',6:'interaktif',7:'progresi',8:'latihan'},PCN=['c','cs','d','ds','e','f','fs','g','gs','a','as','b'];
 let hashMine='';
-function hashOf(){if(st.inst=='b')return'bass-'+BTS[st.batab||1];if(st.inst=='g'){let h='gitar-'+GTS[st.gtab||1];if((st.gtab||1)==1){h+=`-${PCN[pcOf(st.gl,st.ga)]}-${st.gty}`;if(st.gbass!=null&&st.gbass>=0)h+=`-${PCN[st.gbass]}`}return h}
+function hashOf(){if(st.inst=='b')return'bass-'+BTS[st.batab||1];if(isG()){let h=(UKE()?'ukulele-':'gitar-')+GTS[CT()];if(CT()==1){h+=`-${PCN[pcOf(st.gl,st.ga)]}-${st.gty}`;if(st.gbass!=null&&st.gbass>=0)h+=`-${PCN[st.gbass]}`}return h}
   let h='piano-'+PTS[st.tab||1];if((st.tab||1)==1)h+=`-${PCN[pcOf(st.l,st.a)]}-${st.ty}`;return h}
 function updateHash(){try{const h=hashOf();if(location.hash.slice(1)!==h){hashMine=h;location.hash=h}}catch(e){}}
 function applyHash(){const h=(location.hash||'').slice(1);if(!h)return false;const q=h.split('-'),inv=o=>Object.keys(o).find(k=>o[k]==q[1]);
   if(q[0]=='bass'){const t=+Object.keys(BTS).find(k=>BTS[k]==q[1]);if(!t)return false;setB(t);return true}
-  if(q[0]=='gitar'){const t=+inv(GTS);if(!t)return false;if(t==1&&q[2]&&TY[q[3]]){const pc=PCN.indexOf(q[2]);if(pc>=0){[st.gl,st.ga]=names()[pc];st.gty=q[3];st.gv=0;st.gbass=q[4]?PCN.indexOf(q[4]):-1}}setG(t);return true}
+  if(q[0]=='gitar'||q[0]=='ukulele'){const t=+inv(GTS);if(!t)return false;st.inst=q[0]=='gitar'?'g':'u';if(t==1&&q[2]&&TY[q[3]]){const pc=PCN.indexOf(q[2]);if(pc>=0){[st.gl,st.ga]=names()[pc];st.gty=q[3];st.gv=0;st.gbass=q[4]?PCN.indexOf(q[4]):-1}}setG(t);return true}
   if(q[0]=='piano'){const t=+inv(PTS);if(!t)return false;if(t==1&&q[2]&&TY[q[3]]){const pc=PCN.indexOf(q[2]);if(pc>=0){[st.l,st.a]=names()[pc];st.ty=q[3];st.inv=0}}setTab(t);return true}return false}
 
 /* navigasi */
 const GV={1:'vG1',2:'vG2',3:'vG3',4:'vG4',5:'vG5',6:'vG6',7:'vG7',8:'vG8'};
-function instUI(){const g=st.inst=='g',b=st.inst=='b',p=!g&&!b;$('ptabs').hidden=!p;$('gtabs').hidden=!g;$('gbar').hidden=!g;$('btabs').hidden=!b;$('bbar').hidden=!b;$('sus').hidden=!p;$('snd').hidden=!p;$('sndl').hidden=!p;$('snd').innerHTML=Object.entries(SND).map(([k,v])=>`<option value="${k}"${k==(st.snd||'grand')?' selected':''}>${v}</option>`).join('');$('vol').value=st.vol??1;$('sus').setAttribute('aria-pressed',st.sus!==false);$('glh').setAttribute('aria-pressed',!!st.glh);$('gtun').innerHTML=Object.entries(TUNS).map(([k,v])=>`<option value="${k}"${k==st.gtun?' selected':''}>${esc(v[0])}</option>`).join('');$('foot').textContent=g?`Diagram dan fretboard memakai tuning ${TUNS[st.gtun||'std'][0]}${st.glh?', mode kidal (gambar dibalik)':''}. Angka di titik = jari: 1 telunjuk, 2 tengah, 3 manis, 4 kelingking. Penjarian adalah pola umum, sesuaikan dengan tanganmu.`:'Bentuk 1 = root position. Power chord punya 2 bentuk, chord 3 nada 3 bentuk, chord 4 nada 4 bentuk, chord altered 5 bentuk. Chord 9, 11 dan 13 memakai voicing yang umum (nada yang dibuang tertulis di keterangan). Penjarian adalah pola umum, sesuaikan dengan ukuran tanganmu.';$('ip').setAttribute('aria-pressed',p);$('ig').setAttribute('aria-pressed',g);$('ib').setAttribute('aria-pressed',b);$('btun').innerHTML=Object.entries(BTUNS).map(([k,v])=>`<option value="${k}"${k==st.batun?' selected':''}>${esc(v[0])}</option>`).join('');$('blh').setAttribute('aria-pressed',!!st.glh);if(b)$('foot').textContent=`Bass memakai tuning ${BTUNS[st.batun||'std4'][0]}${st.glh?', mode kidal (gambar dibalik)':''}. Suara bass di sini hasil sintesis sederhana; speaker HP dan laptop kecil kurang bisa membunyikan nada sangat rendah, jadi pakai headphone. Penjarian bass: satu jari untuk satu fret.`}
-function setG(n){st.inst='g';st.gtab=n;instUI();for(const k in VIEWS)$(VIEWS[k]).hidden=true;for(const k in BV)$(BV[k]).hidden=true;stopProg();bpStop();for(const k in GV){$(GV[k]).hidden=k!=n;$('g'+k).setAttribute('aria-pressed',k==n)}if(n!=7)gpStop();({1:renderG1,2:renderG2,3:renderG3,4:renderG4,5:renderG5,6:renderG6,7:renderG7,8:renderG8})[n]();save()}
+function instUI(){const g=isG(),u=UKE(),b=st.inst=='b',p=!g&&!b;$('ptabs').hidden=!p;$('gtabs').hidden=!g;$('gbar').hidden=!g;$('btabs').hidden=!b;$('bbar').hidden=!b;$('sus').hidden=!p;$('snd').hidden=!p;$('sndl').hidden=!p;$('snd').innerHTML=Object.entries(SND).map(([k,v])=>`<option value="${k}"${k==(st.snd||'grand')?' selected':''}>${v}</option>`).join('');$('vol').value=st.vol??1;$('sus').setAttribute('aria-pressed',st.sus!==false);$('glh').setAttribute('aria-pressed',!!st.glh);$('gtun').innerHTML=Object.entries(u?UTUNS:TUNS).map(([k,v])=>`<option value="${k}"${k==(u?st.utun:st.gtun)?' selected':''}>${esc(v[0])}</option>`).join('');$('gtun').setAttribute('aria-label',u?'Tuning ukulele':'Tuning gitar');$('foot').textContent=g?`Diagram dan fretboard memakai tuning ${TUNS[st.gtun||'std'][0]}${st.glh?', mode kidal (gambar dibalik)':''}. Angka di titik = jari: 1 telunjuk, 2 tengah, 3 manis, 4 kelingking. Penjarian adalah pola umum, sesuaikan dengan tanganmu.`:'Bentuk 1 = root position. Power chord punya 2 bentuk, chord 3 nada 3 bentuk, chord 4 nada 4 bentuk, chord altered 5 bentuk. Chord 9, 11 dan 13 memakai voicing yang umum (nada yang dibuang tertulis di keterangan). Penjarian adalah pola umum, sesuaikan dengan ukuran tanganmu.';$('ip').setAttribute('aria-pressed',p);$('ig').setAttribute('aria-pressed',g&&!u);$('iu').setAttribute('aria-pressed',u);$('ib').setAttribute('aria-pressed',b);$('btun').innerHTML=Object.entries(BTUNS).map(([k,v])=>`<option value="${k}"${k==st.batun?' selected':''}>${esc(v[0])}</option>`).join('');$('blh').setAttribute('aria-pressed',!!st.glh);if(b)$('foot').textContent=`Bass memakai tuning ${BTUNS[st.batun||'std4'][0]}${st.glh?', mode kidal (gambar dibalik)':''}. Suara bass di sini hasil sintesis sederhana; speaker HP dan laptop kecil kurang bisa membunyikan nada sangat rendah, jadi pakai headphone. Penjarian bass: satu jari untuk satu fret.`;if(u)$('foot').textContent=`Ukulele memakai tuning ${UTUNS[st.utun||'std'][0]}${st.glh?', mode kidal (gambar dibalik)':''}. Di diagram, senar paling kiri = G (senar 4), lalu C, E, dan paling kanan = A (senar 1). Pada tuning G tinggi, senar G bunyinya lebih tinggi dari senar C, jadi nada paling rendah ada di senar C. Angka di titik = jari: 1 telunjuk, 2 tengah, 3 manis, 4 kelingking.`}
+const USW=[['(kiri E bass, kanan e tipis)','(kiri senar G, kanan senar A)'],['tombol 1 sampai 6 memetik senar (1 = E bass, 6 = e tipis)','tombol 1 sampai 4 memetik senar (1 = G, 4 = A)'],['Senar paling atas = e tipis, paling bawah = E bass, seperti saat melihat tab.','Senar paling atas = A (senar 1), paling bawah = G (senar 4), seperti saat melihat tab ukulele.'],['B = senar bass chord.','Angka di kiri = nomor senar yang dipetik (G, C, E, A).'],['dari senar bass ke tipis','dari senar G ke senar A'],[/Gitar/g,'Ukulele'],[/gitar/g,'ukulele']];
+const UORIG=new WeakMap();
+function uSwap(){const u=UKE();['gtabs','gbar',...Object.values(GV)].forEach(id=>{const w=document.createTreeWalker($(id),NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(!UORIG.has(n))UORIG.set(n,n.nodeValue);const o=UORIG.get(n);let v=o;if(u)for(const[a,b]of USW)v=typeof a=='string'?v.split(a).join(b):v.replace(a,b);if(n.nodeValue!==v)n.nodeValue=v}})}
+function setG(n){if(st.inst!='u')st.inst='g';if(UKE())st.utab=n;else st.gtab=n;setTun();instUI();for(const k in VIEWS)$(VIEWS[k]).hidden=true;for(const k in BV)$(BV[k]).hidden=true;stopProg();bpStop();for(const k in GV){$(GV[k]).hidden=k!=n;$('g'+k).setAttribute('aria-pressed',k==n)}if(n!=7)gpStop();({1:renderG1,2:renderG2,3:renderG3,4:renderG4,5:renderG5,6:renderG6,7:renderG7,8:renderG8})[n]();uSwap();save()}
 
 /* events */
 $('roots').addEventListener('click',e=>{const b=e.target.closest('[data-pc]');if(!b)return;[st.l,st.a]=names()[+b.dataset.pc];render()});
@@ -1566,14 +1629,16 @@ for(let k=1;k<=8;k++)$('g'+k).onclick=()=>setG(k);
 $('snd').addEventListener('change',e=>{st.snd=e.target.value;st.safe=false;STEST=false;$('sndwarn').hidden=true;try{MASTER&&MASTER.disconnect()}catch(x){}MASTER=null;save();if(aud()){const t=ac.currentTime+.05;[60,64,67,72].forEach(m=>tone(m,t,2,.12))}});
 $('vol').addEventListener('input',e=>{st.vol=+e.target.value;if(MASTER)MASTER.gain.value=st.vol;save()});
 $('sus').onclick=()=>{st.sus=st.sus===false;instUI();save()};
-$('glh').onclick=()=>{st.glh=!st.glh;setG(st.gtab||1)};
-$('gtun').addEventListener('change',e=>{st.gtun=e.target.value;setTun();st.gv=0;setG(st.gtab||1)});
+$('glh').onclick=()=>{st.glh=!st.glh;setG(CT())};
+$('gtun').addEventListener('change',e=>{if(UKE())st.utun=e.target.value;else st.gtun=e.target.value;setTun();st.gv=0;setG(CT())});
 $('gbs').addEventListener('change',e=>{st.gbass=+e.target.value;st.gv=0;renderG1();const v=gVs()[0];if(v&&aud())gStrum(v,ac.currentTime+.05,'D')});
-let gpiT;$('gpin').addEventListener('input',e=>{clearTimeout(gpiT);gpiT=setTimeout(()=>{st.gprog2=e.target.value;gpSel=0;renderG7()},300)});
+let gpiT;$('gpin').addEventListener('input',e=>{taRows(e.target,e.target.value);clearTimeout(gpiT);gpiT=setTimeout(()=>{st.gprog2=e.target.value;st.gptn=0;gpSel=0;renderG7()},300)});
+$('gpsheet').addEventListener('click',e=>{const b=e.target.closest('[data-gpi]');if(!b)return;gpSel=+b.dataset.gpi;gpShow(gpSel);const x=GPG[gpSel];if(x&&x.v&&aud())gStrum(x.v,ac.currentTime+.05,'D')});
+$('gprs').onclick=()=>{if(st.gptn)gpTranspose(-st.gptn)};
 $('gppat').addEventListener('change',e=>{st.gpp=e.target.value;save();if(gpOn)gpPlay()});
 $('gpp').onclick=gpPlay;$('gpst').onclick=gpStop;$('gploop').onclick=()=>{st.gploop=!st.gploop;$('gploop').setAttribute('aria-pressed',st.gploop);save()};
 $('gpd').onclick=()=>gpTranspose(-1);$('gpu').onclick=()=>gpTranspose(1);
-$('gpgen').addEventListener('click',e=>{const b=e.target.closest('[data-gpg]');if(!b)return;st.gprog2=GEN[+b.dataset.gpg][1];gpSel=0;renderG7()});
+$('gpgen').addEventListener('click',e=>{const b=e.target.closest('[data-gpg]');if(!b)return;st.gprog2=GEN[+b.dataset.gpg][1];st.gptn=0;gpSel=0;renderG7()});
 $('gpch').addEventListener('click',e=>{const b=e.target.closest('[data-gpi]');if(!b)return;gpSel=+b.dataset.gpi;gpShow(gpSel);const x=GPG[gpSel];if(x&&x.v&&aud())gStrum(x.v,ac.currentTime+.05,'D')});
 document.querySelectorAll('[data-gqm]').forEach(b=>b.onclick=()=>{st.gqm=+b.dataset.gqm;gqNew()});
 document.querySelectorAll('[data-gql]').forEach(b=>b.onclick=()=>{st.gql=+b.dataset.gql;gqNew()});
@@ -1581,12 +1646,12 @@ $('gqnext').onclick=gqNew;$('gqrep').onclick=gqPlay;
 $('gqopt').addEventListener('click',e=>{const b=e.target.closest('[data-gqo]');if(b)gqAnswer(+b.dataset.gqo)});
 $('gifb').addEventListener('pointerdown',e=>{const r=e.target.closest('[data-gs]');if(!r)return;e.preventDefault();gHit(+r.dataset.gs,+r.dataset.gf)});
 $('gis1').onclick=()=>gStrumCur('D');$('gis2').onclick=()=>gStrumCur('U');
-$('gis3').onclick=()=>{if(!aud())return;const t=ac.currentTime+.05;[0,1,2,3,4,5].filter(i=>st.gfr[i]>=0).forEach((i,k)=>gtone(GT[i]+st.gfr[i],t+k*eighth(),1.5,.15))};
-$('gild').onclick=()=>{const v=gVs()[st.gv];if(v){st.gfr=v.fr.slice();renderG6();gStrumCur('D')}};
-$('giclr').onclick=()=>{st.gfr=[0,0,0,0,0,0];renderG6()};$('gimute').onclick=()=>{st.gfr=[-1,-1,-1,-1,-1,-1];renderG6()};
-$('gipl').addEventListener('click',e=>{const b=e.target.closest('[data-gip]');if(!b||!aud())return;const i=+b.dataset.gip;if(st.gfr[i]>=0)gtone(GT[i]+st.gfr[i],ac.currentTime+.01,1.6,.16)});
+$('gis3').onclick=()=>{if(!aud())return;const t=ac.currentTime+.05,fr=FR();IX().filter(i=>fr[i]>=0).forEach((i,k)=>gtone(GT[i]+fr[i],t+k*eighth(),1.5,.15))};
+$('gild').onclick=()=>{const v=gVs()[st.gv];if(v){setFR(v.fr.slice());renderG6();gStrumCur('D')}};
+$('giclr').onclick=()=>{setFR(Array(NS()).fill(0));renderG6()};$('gimute').onclick=()=>{setFR(Array(NS()).fill(-1));renderG6()};
+$('gipl').addEventListener('click',e=>{const b=e.target.closest('[data-gip]');if(!b||!aud())return;const i=+b.dataset.gip,fr=FR();if(fr[i]>=0)gtone(GT[i]+fr[i],ac.currentTime+.01,1.6,.16)});
 $('giopen').onclick=()=>{const d=gDetect();if(!d.ex[0])return;const[l,a]=names()[d.ex[0].rp];st.gl=l;st.ga=a;st.gty=d.ex[0].t.id;st.gv=0;setG(1);window.scrollTo({top:0})};
-document.addEventListener('keydown',e=>{if(st.inst!='g'||st.gtab!=6||e.repeat||e.metaKey||e.ctrlKey||/INPUT|TEXTAREA|SELECT|BUTTON/.test(document.activeElement?.tagName||''))return;if(e.key==' '){e.preventDefault();gStrumCur('D');return}const n=+e.key;if(n>=1&&n<=6){const i=n-1;if(st.gfr[i]>=0&&aud())gtone(GT[i]+st.gfr[i],ac.currentTime+.01,1.6,.16)}});
+document.addEventListener('keydown',e=>{if(!isG()||CT()!=6||e.repeat||e.metaKey||e.ctrlKey||/INPUT|TEXTAREA|SELECT|BUTTON/.test(document.activeElement?.tagName||''))return;if(e.key==' '){e.preventDefault();gStrumCur('D');return}const n=+e.key,fr=FR();if(n>=1&&n<=NS()){const i=n-1;if(fr[i]>=0&&aud())gtone(GT[i]+fr[i],ac.currentTime+.01,1.6,.16)}});
 $('gpick').addEventListener('click',e=>{const b=e.target.closest('[data-gk2]');if(b)playPick(+b.dataset.gk2)});
 for(let k=1;k<=5;k++)$('b'+k).onclick=()=>setB(k);
 $('ib').onclick=()=>setB(BV[st.batab]?st.batab:1);
@@ -1603,13 +1668,15 @@ $('bsl1').onclick=()=>{st.bafl=1;renderB2()};$('bsl2').onclick=()=>{st.bafl=2;re
 $('bsfb').addEventListener('pointerdown',e=>{const r=e.target.closest('[data-bs]');if(r&&aud())btone(BT[+r.dataset.bs]+(+r.dataset.bf),ac.currentTime+.01)});
 $('bgch').addEventListener('click',e=>{const b=e.target.closest('[data-bgc]');if(!b)return;st.bach=b.dataset.bgc;renderB3();const c=bgChord(),an=bAnchor(c.rp);if(aud())btone(BT[an.s]+an.f,ac.currentTime+.02)});
 $('bgpat').addEventListener('click',e=>{const b=e.target.closest('[data-bgp]');if(b)playBG(+b.dataset.bgp)});
-let bpiT;$('bpin').addEventListener('input',e=>{clearTimeout(bpiT);bpiT=setTimeout(()=>{st.baprog=e.target.value;bpSel=0;renderB4()},300)});
+let bpiT;$('bpin').addEventListener('input',e=>{taRows(e.target,e.target.value);clearTimeout(bpiT);bpiT=setTimeout(()=>{st.baprog=e.target.value;st.bptn=0;bpSel=0;renderB4()},300)});
+$('bpsheet').addEventListener('click',e=>{const b=e.target.closest('[data-bpi]');if(!b)return;bpSel=+b.dataset.bpi;bpShow(bpSel);const q=bpLine(bpSel)[0];if(q&&aud())btone(q.p.m,ac.currentTime+.02)});
+$('bprs').onclick=()=>{if(st.bptn)bpTranspose(-st.bptn)};
 $('bppat').addEventListener('change',e=>{st.bapp=e.target.value;bpShow(bpSel);save();if(bpOn)bpPlay()});
 $('bpp').onclick=bpPlay;$('bpst').onclick=bpStop;
 $('bploop').onclick=()=>{st.baloop=!st.baloop;$('bploop').setAttribute('aria-pressed',st.baloop);save()};
 $('bpchd').onclick=()=>{st.bachd=!st.bachd;$('bpchd').setAttribute('aria-pressed',st.bachd);save()};
 $('bpd').onclick=()=>bpTranspose(-1);$('bpu').onclick=()=>bpTranspose(1);
-$('bpgen').addEventListener('click',e=>{const b=e.target.closest('[data-bpg]');if(!b)return;st.baprog=GEN[+b.dataset.bpg][1];bpSel=0;renderB4()});
+$('bpgen').addEventListener('click',e=>{const b=e.target.closest('[data-bpg]');if(!b)return;st.baprog=GEN[+b.dataset.bpg][1];st.bptn=0;bpSel=0;renderB4()});
 $('bpch').addEventListener('click',e=>{const b=e.target.closest('[data-bpi]');if(!b)return;bpSel=+b.dataset.bpi;bpShow(bpSel);const q=bpLine(bpSel)[0];if(q&&aud())btone(q.p.m,ac.currentTime+.02)});
 document.querySelectorAll('[data-bqm]').forEach(b=>b.onclick=()=>{st.baqm=+b.dataset.bqm;bqNew()});
 document.querySelectorAll('[data-bqf]').forEach(b=>b.onclick=()=>{st.baqf=+b.dataset.bqf;bqNew()});
@@ -1618,14 +1685,14 @@ $('bqopt').addEventListener('click',e=>{if(e.target.closest('#bqgive')){if(BQ&&!
 $('bqfig').addEventListener('pointerdown',e=>{if(!BQ||BQ.k!=2||BQ.done)return;const r=e.target.closest('[data-bs]');if(!r)return;e.preventDefault();const s2=+r.dataset.bs,f=+r.dataset.bf,k=s2+','+f;if(f>(st.baqf||5))return;if(aud())btone(BT[s2]+f,ac.currentTime+.01);
   if((BT[s2]+f)%12==BQ.pc){if(!BQ.found.includes(k))BQ.found.push(k)}else if(!BQ.miss.includes(k))BQ.miss.push(k);
   if(BQ.found.length==bqTotal().length){BQ.done=true;st.baqt=(st.baqt||0)+1;if(!BQ.miss.length){st.baqc=(st.baqc||0)+1;st.baqs=(st.baqs||0)+1}else st.baqs=0;save()}renderB5()});
-$('ip').onclick=()=>setTab(VIEWS[st.tab]?st.tab:1);$('ig').onclick=()=>setG(GV[st.gtab]?st.gtab:1);
+$('ip').onclick=()=>setTab(VIEWS[st.tab]?st.tab:1);$('ig').onclick=()=>{if(st.inst=='u')st.gcap=null;st.inst='g';setG(GV[st.gtab]?st.gtab:1)};$('iu').onclick=()=>{if(st.inst=='g')st.gcap=null;st.inst='u';setG(GV[st.utab]?st.utab:1)};
 $('ggr').addEventListener('click',e=>{const b=e.target.closest('[data-gpc]');if(!b)return;[st.gl,st.ga]=names()[+b.dataset.gpc];st.gv=0;renderG1()});
 $('gps').onclick=()=>setPref('s');$('gpf').onclick=()=>setPref('f');
 $('gty').addEventListener('click',e=>{const b=e.target.closest('[data-gty]');if(!b)return;st.gty=b.dataset.gty;st.gv=0;renderG1()});
 $('gvs').addEventListener('click',e=>{const b=e.target.closest('[data-gv]');if(!b)return;st.gv=+b.dataset.gv;renderG1();window.scrollTo({top:0,behavior:'smooth'});const v=gVs()[st.gv];if(v&&aud())gStrum(v,ac.currentTime+.05,'D')});
 const gCur=()=>gVs()[st.gv];
 $('gpl1').onclick=()=>{const v=gCur();if(v&&aud())gStrum(v,ac.currentTime+.05,'D')};
-$('gpl2').onclick=()=>{const v=gCur();if(!v||!aud())return;const t=ac.currentTime+.05;[0,1,2,3,4,5].filter(i=>v.fr[i]>=0).forEach((i,k)=>tone(GT[i]+v.fr[i],t+k*eighth(),1.6,.15))};
+$('gpl2').onclick=()=>{const v=gCur();if(!v||!aud())return;const t=ac.currentTime+.05;IX().filter(i=>v.fr[i]>=0).forEach((i,k)=>tone(GT[i]+v.fr[i],t+k*eighth(),1.6,.15))};
 $('gprev').onclick=()=>{const n=gVs().length;if(n){st.gv=(st.gv-1+n)%n;renderG1()}};$('gnext').onclick=()=>{const n=gVs().length;if(n){st.gv=(st.gv+1)%n;renderG1()}};
 $('gsr').addEventListener('click',e=>{const b=e.target.closest('[data-gsp]');if(!b)return;[st.l,st.a]=names()[+b.dataset.gsp];renderG2()});
 $('gscs').addEventListener('click',e=>{const b=e.target.closest('[data-gsc]');if(!b)return;st.gsc=b.dataset.gsc;renderG2()});
@@ -1646,13 +1713,15 @@ $('met').onclick=metToggle;
 $('iroots').addEventListener('click',e=>{const b=e.target.closest('[data-ipc]');if(!b)return;[st.l,st.a]=names()[+b.dataset.ipc];renderInt();playInt(1)});
 $('itab').addEventListener('click',e=>{const b=e.target.closest('[data-iv]');if(!b)return;st.ii=+b.dataset.iv;renderInt();playInt(1)});
 $('ip1').onclick=()=>playInt(1);$('ip2').onclick=()=>playInt(2);$('ip3').onclick=()=>playInt(3);
-let pinT;$('pin').addEventListener('input',e=>{clearTimeout(pinT);pinT=setTimeout(()=>{st.prog=e.target.value;renderProg()},250)});
+let pinT;$('pin').addEventListener('input',e=>{taRows(e.target,e.target.value);clearTimeout(pinT);pinT=setTimeout(()=>{st.prog=e.target.value;st.ptn=0;renderProg()},250)});
+$('psheet').addEventListener('click',e=>{const b=e.target.closest('[data-pi]');if(!b)return;pSel=+b.dataset.pi;showPc(pSel);const x=PG[pSel];if(x&&aud()){const{rh,b:bs}=pNotes(x);playChord([bs.m,...rh.map(n=>n.m)],false)}});
+$('prs').onclick=()=>{if(st.ptn)transpose(-st.ptn)};
 $('pch').addEventListener('click',e=>{const b=e.target.closest('[data-pi]');if(!b)return;pSel=+b.dataset.pi;showPc(pSel);const x=PG[pSel];if(x&&aud()){const{rh,b:bs}=pNotes(x);playChord([bs.m,...rh.map(n=>n.m)],false)}});
 $('pplay').onclick=playProgB;$('pstop').onclick=stopProg;
 $('ploop').onclick=()=>{st.loop=!st.loop;$('ploop').setAttribute('aria-pressed',st.loop);save()};
 $('pup').onclick=()=>transpose(1);$('pdn').onclick=()=>transpose(-1);
 $('pkey').addEventListener('change',e=>{if(e.target.value===''||!PG.length)return;transpose(((+e.target.value-PG[0].c.rp)+12)%12)});
-$('pgen').addEventListener('click',e=>{const b=e.target.closest('[data-gu]');if(!b)return;st.prog=GEN[+b.dataset.gu][1];pSel=0;renderProg();window.scrollTo({top:0});playProgB()});
+$('pgen').addEventListener('click',e=>{const b=e.target.closest('[data-gu]');if(!b)return;st.prog=GEN[+b.dataset.gu][1];st.ptn=0;pSel=0;renderProg();window.scrollTo({top:0});playProgB()});
 $('popen').onclick=()=>{const x=PG[pSel];if(!x)return;st.l=x.p.l;st.a=x.p.a;st.ty=x.p.t.id;st.inv=0;if(x.p.bl!=null){const bi=x.c.tones.findIndex(t=>t.pc==x.bass.pc);if(bi>0)st.inv=bi}setTab(1);window.scrollTo({top:0})};
 $('tkb').addEventListener('pointerdown',e=>{const r=e.target.closest('[data-m]');if(!r)return;e.preventDefault();hitKey(+r.dataset.m)});
 document.addEventListener('keydown',e=>{if(st.inst!='p'||st.tab!=6||e.repeat||e.metaKey||e.ctrlKey||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||''))return;const m=KEYMAP[e.key.toLowerCase()];if(m){e.preventDefault();hitKey(m)}});
@@ -1670,7 +1739,7 @@ $('sall').addEventListener('click',e=>{const b=e.target.closest('[data-sall]');i
 $('sch').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const[l,a,ty]=b.dataset.go.split(',');st.l=+l;st.a=+a;st.ty=ty;st.inv=0;if(+a)st.pref=+a<0?'f':'s';setTab(1);window.scrollTo({top:0})});
 $('ps2').onclick=()=>setPref('s');
 $('pf2').onclick=()=>setPref('f');
-function setPref(p){st.pref=p;if(p!='t'){const S=p=='f'?FL:SH;[st.l,st.a]=S[pcOf(st.l,st.a)];[st.gl,st.ga]=S[pcOf(st.gl,st.ga)]}prefUI();if(st.inst=='g')setG(st.gtab||1);else setTab(st.tab||1)}
+function setPref(p){st.pref=p;if(p!='t'){const S=p=='f'?FL:SH;[st.l,st.a]=S[pcOf(st.l,st.a)];[st.gl,st.ga]=S[pcOf(st.gl,st.ga)]}prefUI();if(isG())setG(CT());else setTab(st.tab||1)}
 function prefUI(){document.querySelectorAll('[data-pfx]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pfx==st.pref))}
 document.querySelectorAll('[data-pfx]').forEach(b=>b.onclick=()=>setPref(b.dataset.pfx));
 document.querySelectorAll('[data-soct]').forEach(b=>b.onclick=()=>{st.soct=+b.dataset.soct;renderScale();playScale(false)});
@@ -1680,21 +1749,21 @@ $('fam').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!
 $('progs').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(b)playProg(+b.dataset.pg)});
 const norm=s=>s.replace(/#/g,'♯').replace(/b(?=\d)/g,'♭');
 $('sf').addEventListener('submit',e=>{e.preventDefault();const q=$('q').value.trim().replace(/\s+/g,'');const m=q.match(/^([A-Ga-g])([#♯b♭]?)(.*)$/);const er=$('qe');
-  {const pp=parseChord(q);if(pp&&pp.bl!=null){er.hidden=true;if(pp.a)st.pref=pp.a<0?'f':'s';const bp=pcOf(pp.bl,pp.ba);if(st.inst=='g'){st.gl=pp.l;st.ga=pp.a;st.gty=pp.t.id;st.gv=0;st.gbass=bp==pcOf(pp.l,pp.a)?-1:bp;setG(1);return}st.l=pp.l;st.a=pp.a;st.ty=pp.t.id;const c=chord(pp.l,pp.a,pp.t.id),bi=c.tones.findIndex(t=>t.pc==bp);st.inv=bi>0?bi:0;setTab(1);return}}
+  {const pp=parseChord(q);if(pp&&pp.bl!=null){er.hidden=true;if(pp.a)st.pref=pp.a<0?'f':'s';const bp=pcOf(pp.bl,pp.ba);if(isG()){st.gl=pp.l;st.ga=pp.a;st.gty=pp.t.id;st.gv=0;st.gbass=bp==pcOf(pp.l,pp.a)?-1:bp;setG(1);return}st.l=pp.l;st.a=pp.a;st.ty=pp.t.id;const c=chord(pp.l,pp.a,pp.t.id),bi=c.tones.findIndex(t=>t.pc==bp);st.inv=bi>0?bi:0;setTab(1);return}}
   const fail=()=>{er.hidden=false;er.textContent='Chord tidak dikenali. Contoh: C, F#m, Bbmaj7, Dm7b5, Gsus4, Eadd9.'};
   if(!m)return fail();
   const l=L.indexOf(m[1].toUpperCase()),a=/[#♯]/.test(m[2])?1:m[2]?-1:0,suf=norm(m[3]);
   let t=T.find(x=>[x.s,...(x.al||[])].map(norm).includes(suf));
   if(!t&&suf!='M')t=T.find(x=>[x.s,...(x.al||[])].map(s=>norm(s).toLowerCase()).includes(suf.toLowerCase()));
   if(!t)return fail();
-  er.hidden=true;if(a)st.pref=a<0?'f':'s';if(st.inst=='g'){st.gl=l;st.ga=a;st.gty=t.id;st.gv=0;st.gbass=-1;setG(1);return}st.l=l;st.a=a;st.ty=t.id;st.inv=0;setTab(1)});
+  er.hidden=true;if(a)st.pref=a<0?'f':'s';if(isG()){st.gl=l;st.ga=a;st.gty=t.id;st.gv=0;st.gbass=-1;setG(1);return}st.l=l;st.a=a;st.ty=t.id;st.inv=0;setTab(1)});
 const ro=new ResizeObserver(()=>{const t=st.tab;if(t==1&&F){drawMain();drawCards();drawVoics();renderSlash();drawCst()}else if(t==2)drawCof();else if(t==3&&SN.length){scKb($('skm'),st.l,st.a,SCI[st.sc],true,st.soct||2);drawSall();drawSst()}else if(t==4)renderInt();else if(t==5)showPc(pSel);else if(t==6)renderTool();else if(t==7)renderQuiz();else if(t==8)drawFree()});
 ['kb','cards','cof','skm','cst','sst','ikb','pkb','tkb','qkb','fkb'].forEach(id=>ro.observe($(id)));
 renderTempo();prefUI();
 document.fonts&&document.fonts.ready.then(()=>{if(st.tab==1)drawCst();if(st.tab==3)drawSst()});
 $('cnt').textContent=T.length;$('scnt').textContent=SCL.length;
 if(!MODES[st.mode])st.mode=1;
-setTun();if(!applyHash()){if(st.inst=='g')setG(GV[st.gtab]?st.gtab:1);else if(st.inst=='b')setB(BV[st.batab]?st.batab:1);else setTab(VIEWS[st.tab]?st.tab:1)}
+setTun();if(!applyHash()){if(isG())setG(GV[CT()]?CT():1);else if(st.inst=='b')setB(BV[st.batab]?st.batab:1);else setTab(VIEWS[st.tab]?st.tab:1)}
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==hashMine){hashMine=h;applyHash()}});
 }
 </script>
